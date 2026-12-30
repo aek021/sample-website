@@ -53,14 +53,14 @@ export function Navbar() {
     "after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand";
 
   const linkClass = (href: string) =>
-    `relative whitespace-nowrap py-2 text-[16px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
+    `relative whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
       isActive(href) ? `text-brand ${activeUnderline}` : "text-foreground"
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
-        <div className="mx-auto flex h-[86px] max-w-[1440px] items-center px-6 lg:px-8">
+      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background">
+        <div className="flex h-[88px] w-full items-center justify-between px-6 lg:px-10 xl:px-12">
           {/* Brand */}
           <Link
             href="/"
@@ -71,9 +71,9 @@ export function Navbar() {
             <TelemkoLogo variant="dark" />
           </Link>
 
-          {/* Desktop Navigation — left-grouped next to logo matching deskgoo.com */}
+          {/* Desktop Navigation — elongated evenly across the full navbar width */}
           <nav
-            className="hidden items-center gap-8 lg:ml-14 lg:flex xl:ml-16 xl:gap-10"
+            className="hidden items-center lg:mx-8 lg:flex lg:flex-1 lg:justify-evenly xl:mx-12"
             aria-label="Primary"
           >
             <Link href="/" onClick={handleHomeClick} className={linkClass("/")}>
@@ -94,7 +94,7 @@ export function Navbar() {
                 type="button"
                 aria-expanded={productsOpen}
                 onClick={() => setProductsOpen((prev) => !prev)}
-                className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[16px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
+                className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
                   isActive("/products")
                     ? `text-brand ${activeUnderline}`
                     : "text-foreground"
@@ -161,17 +161,17 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLoginOpen(true)}
-              className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
+              className="cursor-pointer whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
             >
               Login
             </button>
           </nav>
 
           {/* Right primary CTA matching deskgoo.com proportions */}
-          <div className="ml-auto hidden items-center lg:flex">
+          <div className="hidden shrink-0 items-center lg:flex">
             <Link
               href="/contact#contact"
-              className={`relative inline-flex h-[50px] min-w-[126px] items-center justify-center rounded-[5px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover ${
+              className={`relative inline-flex h-[52px] min-w-[138px] items-center justify-center rounded-[5px] bg-brand px-8 text-[16.5px] font-semibold text-white transition-colors hover:bg-brand-hover ${
                 isActive("/contact")
                   ? "after:absolute after:right-0 after:-bottom-2.5 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand"
                   : ""

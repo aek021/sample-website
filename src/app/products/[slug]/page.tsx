@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { GetInTouchBanner } from "@/components/GetInTouchBanner";
-import { EditorialCard } from "@/components/EditorialCard";
+import { ProductCapabilitiesGrid } from "@/components/ProductCapabilitiesGrid";
 import { HardwareShowcase } from "@/components/HardwareShowcase";
 import { Footer } from "@/components/Footer";
 import { PRODUCTS_DATA, getProductBySlug } from "@/data/site";
@@ -134,19 +134,11 @@ async function ProductDetailContent({
                 </h2>
               </div>
             )}
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-4">
-              {product.capabilities.map((cap) => (
-                <EditorialCard
-                  key={cap.title}
-                  title={cap.title}
-                  description={cap.description}
-                  image={cap.image}
-                  imageAlt={cap.imageAlt}
-                  href="/contact#contact"
-                  useEnhancedFilter={cap.useEnhancedFilter}
-                />
-              ))}
-            </div>
+            <ProductCapabilitiesGrid
+              productName={product.headline ?? product.name}
+              capabilities={product.capabilities}
+              specs={product.techSpecs}
+            />
           </div>
         )}
       </section>
