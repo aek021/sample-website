@@ -1,11 +1,5 @@
 import Image from "next/image";
-
-const SPECS = [
-  { label: "Origin", value: "Made in Lithuania (EU)" },
-  { label: "Positioning", value: "GPS / GLONASS / GSM" },
-  { label: "Power Input", value: "12 / 24V DC · Chassis" },
-  { label: "I/O Channels", value: "DIN1–4 · AIN1–2 · OUT" },
-];
+import Link from "next/link";
 
 export function SplitHighlight() {
   return (
@@ -16,11 +10,11 @@ export function SplitHighlight() {
       {/* Left: Crisp studio automotive parts photography matching reference 1 split layout */}
       <div className="relative min-h-[340px] overflow-hidden bg-[#1e2329] lg:min-h-[460px]">
         <Image
-          src="/parts.jpg"
-          alt="Vehicle mechanical components and telemetry-compatible fleet hardware"
+          src="/images/repairing.avif"
+          alt="Trained technician inspecting and calibrating vehicle fleet hardware"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover object-center brightness-[0.88] contrast-[1.06]"
+          className="object-cover object-center brightness-[0.9] contrast-[1.04]"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06132b]/82 via-[#06132b]/18 to-transparent"
@@ -58,12 +52,12 @@ export function SplitHighlight() {
 
           
           <div className="mt-8">
-            <a
-              href="#contact"
+            <Link
+              href="/contact#contact"
               className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
             >
               Request a Call
-            </a>
+            </Link>
           </div>
         </div>
       </div>

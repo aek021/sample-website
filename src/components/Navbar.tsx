@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
@@ -14,52 +16,58 @@ const PRODUCTS_MENU: DropdownItem[] = [
   {
     label: "Hardware",
     description: "99.8% Product quality, Made in EU",
-    href: "#product-hardware",
+    href: "/products/hardware",
   },
   {
     label: "Software",
     description: "Proactive and Customer adjustable",
-    href: "#product-software",
+    href: "/products/software",
   },
   {
     label: "Accessories",
     description: "Analytics and compression from basic to advance",
-    href: "#product-accessories",
+    href: "/products/accessories",
   },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  const activeUnderline =
+    "after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand";
+
+  const linkClass = (href: string) =>
+    `relative whitespace-nowrap py-2 text-[16px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
+      isActive(href) ? `text-brand ${activeUnderline}` : "text-foreground"
+    }`;
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
         <div className="mx-auto flex h-[86px] max-w-[1440px] items-center px-6 lg:px-8">
           {/* Brand */}
-          <a href="#home" aria-label="Telemko home" className="shrink-0">
+          <Link href="/" aria-label="Telemko home" className="shrink-0">
             <TelemkoLogo variant="dark" />
-          </a>
+          </Link>
 
-          {/* Desktop Navigation — left-grouped next to logo matching reference image */}
+          {/* Desktop Navigation — left-grouped next to logo matching deskgoo.com */}
           <nav
             className="hidden items-center gap-8 lg:ml-14 lg:flex xl:ml-16 xl:gap-10"
             aria-label="Primary"
           >
-            <a
-              href="#home"
-              className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
-            >
+            <Link href="/" className={linkClass("/")}>
               Home
-            </a>
+            </Link>
 
-            <a
-              href="#services"
-              className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
-            >
+            <Link href="/services" className={linkClass("/services")}>
               Services
-            </a>
+            </Link>
 
             {/* Products dropdown */}
             <div
@@ -71,7 +79,11 @@ export function Navbar() {
                 type="button"
                 aria-expanded={productsOpen}
                 onClick={() => setProductsOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[16px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
+                className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[16px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
+                  isActive("/products")
+                    ? `text-brand ${activeUnderline}`
+                    : "text-foreground"
+                }`}
               >
                 <span>Products</span>
                 <svg
@@ -95,7 +107,7 @@ export function Navbar() {
               {productsOpen && (
                 <div className="absolute top-full left-0 w-72 rounded-md border border-border bg-background p-2 shadow-xl">
                   {PRODUCTS_MENU.map((item) => (
-                    <a
+                    <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setProductsOpen(false)}
@@ -107,18 +119,29 @@ export function Navbar() {
                       <span className="mt-0.5 block text-xs text-muted">
                         {item.description}
                       </span>
-                    </a>
+                    </Link>
                   ))}
+                  <div className="mt-1 border-t border-border pt-1">
+                    <Link
+                      href="/products"
+                      onClick={() => setProductsOpen(false)}
+                      className="flex items-center justify-between rounded px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                    >
+                      <span>View all products</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
 
-            <a
-              href="#about"
-              className="whitespace-nowrap text-[16px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
-            >
+            <Link href="/case-studies" className={linkClass("/case-studies")}>
+              Case Studies
+            </Link>
+
+            <Link href="/about" className={linkClass("/about")}>
               About us
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -129,14 +152,18 @@ export function Navbar() {
             </button>
           </nav>
 
-          {/* Right primary CTA matching reference image proportions */}
+          {/* Right primary CTA matching deskgoo.com proportions */}
           <div className="ml-auto hidden items-center lg:flex">
-            <a
-              href="#contact"
-              className="inline-flex h-[50px] min-w-[126px] items-center justify-center rounded-[5px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
+            <Link
+              href="/contact#contact"
+              className={`relative inline-flex h-[50px] min-w-[126px] items-center justify-center rounded-[5px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover ${
+                isActive("/contact")
+                  ? "after:absolute after:right-0 after:-bottom-2.5 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand"
+                  : ""
+              }`}
             >
               Contact
-            </a>
+            </Link>
           </div>
 
           {/* Mobile menu toggle */}
@@ -162,35 +189,78 @@ export function Navbar() {
         {/* Mobile drawer */}
         {mobileOpen && (
           <div className="border-t border-border bg-background px-6 py-5 lg:hidden">
-            <nav className="flex flex-col gap-3" aria-label="Mobile">
-              <a
-                href="#home"
+            <nav className="flex flex-col gap-2" aria-label="Mobile">
+              <Link
+                href="/"
                 onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-[15px] font-semibold text-foreground"
+                className={`w-fit py-1.5 text-[15px] font-semibold ${
+                  isActive("/")
+                    ? "border-b-2 border-brand text-brand"
+                    : "text-foreground"
+                }`}
               >
                 Home
-              </a>
-              <a
-                href="#services"
+              </Link>
+              <Link
+                href="/services"
                 onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-[15px] font-semibold text-foreground"
+                className={`w-fit py-1.5 text-[15px] font-semibold ${
+                  isActive("/services")
+                    ? "border-b-2 border-brand text-brand"
+                    : "text-foreground"
+                }`}
               >
                 Services
-              </a>
-              <a
-                href="#products"
+              </Link>
+              <Link
+                href="/products"
                 onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-[15px] font-semibold text-foreground"
+                className={`w-fit py-1.5 text-[15px] font-semibold ${
+                  isActive("/products")
+                    ? "border-b-2 border-brand text-brand"
+                    : "text-foreground"
+                }`}
               >
                 Products
-              </a>
-              <a
-                href="#about"
+              </Link>
+              <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
+                {PRODUCTS_MENU.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-1 text-sm ${
+                      pathname === item.href
+                        ? "font-semibold text-brand"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/case-studies"
                 onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-[15px] font-semibold text-foreground"
+                className={`w-fit py-1.5 text-[15px] font-semibold ${
+                  isActive("/case-studies")
+                    ? "border-b-2 border-brand text-brand"
+                    : "text-foreground"
+                }`}
+              >
+                Case Studies
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className={`w-fit py-1.5 text-[15px] font-semibold ${
+                  isActive("/about")
+                    ? "border-b-2 border-brand text-brand"
+                    : "text-foreground"
+                }`}
               >
                 About us
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -201,13 +271,13 @@ export function Navbar() {
               >
                 Login
               </button>
-              <a
-                href="#contact"
+              <Link
+                href="/contact#contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-[5px] bg-brand text-sm font-semibold text-white"
               >
                 Contact
-              </a>
+              </Link>
             </nav>
           </div>
         )}

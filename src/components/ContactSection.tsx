@@ -5,22 +5,21 @@ import { useState } from "react";
 
 export function ContactSection() {
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [fleetSize, setFleetSize] = useState("1–25 vehicles");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !email.trim()) return;
+    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) return;
     setSubmitted(true);
   };
 
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden border-t border-border bg-navy py-20 text-white lg:py-24 scroll-mt-20"
+      className="relative isolate overflow-hidden border-t border-border bg-navy py-20 text-white lg:py-24 scroll-mt-[86px]"
     >
       {/* Subtle dark automotive parts texture behind the midnight navy contact section */}
       <Image
@@ -85,9 +84,7 @@ export function ContactSection() {
                 Thank you, {name}.
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-                We received your inquiry for{" "}
-                <span className="font-medium text-foreground">{fleetSize}</span>{" "}
-                and will follow up at{" "}
+                We received your message and will follow up at{" "}
                 <span className="font-medium text-foreground">{email}</span> or{" "}
                 <span className="font-medium text-foreground">{phone}</span> shortly.
               </p>
@@ -109,11 +106,12 @@ export function ContactSection() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-foreground">
-                  Full Name
+                  Name
                 </label>
                 <input
                   id="contact-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -123,6 +121,21 @@ export function ContactSection() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold text-foreground">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
+                  />
+                </div>
                 <div>
                   <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold text-foreground">
                     Phone Number
@@ -138,50 +151,19 @@ export function ContactSection() {
                     className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                   />
                 </div>
-                <div>
-                  <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold text-foreground">
-                    Work Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="contact-fleet" className="mb-1.5 block text-xs font-semibold text-foreground">
-                  Estimated Fleet / Asset Count
-                </label>
-                <select
-                  id="contact-fleet"
-                  value={fleetSize}
-                  onChange={(e) => setFleetSize(e.target.value)}
-                  className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground focus:border-brand focus:outline-none"
-                >
-                  <option value="1–25 vehicles">1–25 vehicles</option>
-                  <option value="26–100 vehicles">26–100 vehicles</option>
-                  <option value="100–500 assets">100–500 assets</option>
-                  <option value="500+ enterprise fleet">500+ enterprise fleet</option>
-                </select>
               </div>
 
               <div>
                 <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-foreground">
-                  Project Details
+                  Message
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={3}
+                  rows={4}
+                  required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your vehicles, equipment, or tracking requirements..."
+                  placeholder="Write your message..."
                   className="w-full resize-none rounded-[4px] border border-border-strong bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                 />
               </div>

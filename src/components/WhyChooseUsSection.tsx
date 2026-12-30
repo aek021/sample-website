@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 interface StrengthSlide {
@@ -18,8 +19,7 @@ const STRENGTHS: StrengthSlide[] = [
     title: "Custom Software",
     description:
       "Custom software to fulfill each client’s unique need—tailored dashboards, alerts, and reporting built around your transport business.",
-    image: "/images/gps-pinout.jpg",
-    useEnhancedFilter: true,
+    image: "/images/digitalized.jpg",
   },
   {
     shortTitle: "99.8% Hardware",
@@ -43,21 +43,20 @@ const STRENGTHS: StrengthSlide[] = [
     title: "A Proven Track Record",
     description:
       "Trusted by fleet managers and transport operators to maximize profit and keep every vehicle under control.",
-    image: "/parts.jpg",
+    image: "/images/record.jpg",
   },
   {
     shortTitle: "Lifetime Support",
     title: "Life-time Product Support",
     description:
       "Long-term assistance from dedicated technical specialists across installation, configuration, and daily operations.",
-    image: "/images/gps-wiring.jpg",
-    useEnhancedFilter: true,
+    image: "/images/repairing.avif",
   },
   {
     shortTitle: "Satisfaction",
     title: "Satisfaction Guaranteed",
     description : "",
-    image: "/demo parts.jpg",
+    image: "/images/customer satisfaction.jpg",
   },
 ];
 
@@ -194,12 +193,12 @@ export function WhyChooseUsSection() {
                   <p className="mt-4 text-[15px] leading-[1.6] text-white/90">
                     {item.description}
                   </p>
-                  <a
-                    href="#contact"
+                  <Link
+                    href="/contact#contact"
                     className="mt-7 inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                   >
                     Know more
-                  </a>
+                  </Link>
                 </div>
               ) : (
                 <div className="pt-4 transition-all duration-300">
@@ -245,12 +244,12 @@ export function WhyChooseUsSection() {
                     <p className="text-sm leading-relaxed text-white/85">
                       {item.description}
                     </p>
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/contact#contact"
                       className="mt-5 inline-flex h-10 items-center justify-center rounded-[4px] bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover"
                     >
                       Know more
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>

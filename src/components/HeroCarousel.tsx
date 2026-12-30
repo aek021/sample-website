@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 interface HeroSlide {
@@ -19,7 +20,7 @@ const SLIDES: HeroSlide[] = [
     subline:
       "Made in Europe.",
     ctaLabel: "Contact Us",
-    ctaHref: "#contact",
+    ctaHref: "/contact#contact",
     image: "/demo parts.jpg",
     imageAlt: "Precision industrial vehicle parts and mechanical components",
   },
@@ -28,19 +29,18 @@ const SLIDES: HeroSlide[] = [
     subline:
       "Monitor FUel tank, Save from Fuel Theft and Maximize Profit.",
     ctaLabel: "Contact Us",
-    ctaHref: "#contact",
-    image: "/parts.jpg",
-    imageAlt: "Studio display of automotive brakes, suspension, and fleet hardware parts",
+    ctaHref: "/contact#contact",
+    image: "/images/mobil.jpg",
+    imageAlt: "Pouring automotive fluid representing fuel monitoring and control",
   },
   {
     headline: "GPS Tracking Platform",
     subline:
       "Optimise Costs, increase effeciency and save time.",
     ctaLabel: "Contact Us",
-    ctaHref: "#contact",
-    image: "/images/ruptela-hero.jpg",
-    imageAlt: "Close-up of the European-made Ruptela FM-Eco4 GPS tracker terminal",
-    useEnhancedFilter: true,
+    ctaHref: "/contact#contact",
+    image: "/images/digitalized.jpg",
+    imageAlt: "Technician connecting laptop diagnostics to a modern vehicle",
   },
 ];
 
@@ -128,12 +128,12 @@ export function HeroCarousel() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
+            <Link
               href={current.ctaHref}
               className="inline-flex h-12 items-center justify-center rounded-[4px] bg-brand px-7 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
             >
               {current.ctaLabel}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

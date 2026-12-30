@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 interface ServiceItem {
@@ -37,8 +38,8 @@ const SERVICES: ServiceItem[] = [
     title: "Business Solution",
     description:
       "Our business professionals will help you to maximize your business profit through our services.",
-    image: "/demo parts.jpg",
-    imageAlt: "Industrial fleet machinery and mechanical components",
+    image: "/images/digitalized.jpg",
+    imageAlt: "Technician running diagnostic software on a fleet vehicle",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
@@ -55,8 +56,8 @@ const SERVICES: ServiceItem[] = [
     title: "24/7 Support",
     description:
       "We are all about customer service. Get all the support you need wherever and whenever needed.",
-    image: "/parts.jpg",
-    imageAlt: "Commercial vehicle hardware supported around the clock",
+    image: "/images/customer satisfaction.jpg",
+    imageAlt: "Customer consulting with a dedicated service specialist",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <rect x="8" y="9" width="32" height="11" rx="2.5" stroke="currentColor" strokeWidth="2.1" />
@@ -69,9 +70,8 @@ const SERVICES: ServiceItem[] = [
     title: "Professional Installation",
     description:
       "Trained professionals will install the required hardware in your vehicle.",
-    image: "/images/gps-wiring.jpg",
-    imageAlt: "Professional vehicle GPS tracker wiring and installation",
-    useEnhancedFilter: true,
+    image: "/images/repairing.avif",
+    imageAlt: "Trained technician calibrating vehicle hardware and sensors",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
@@ -182,8 +182,8 @@ export function ServicesSection() {
                 {/* Bottom slot: thumbnail photo (inactive) OR Know more CTA (active) */}
                 <div className="relative z-10 mt-8">
                   {isActive ? (
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/services"
                       className="inline-flex items-center gap-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                     >
                       <span>Know more</span>
@@ -204,7 +204,7 @@ export function ServicesSection() {
                           />
                         </svg>
                       </span>
-                    </a>
+                    </Link>
                   ) : (
                     <div className="relative h-[126px] w-full overflow-hidden rounded-[8px] bg-[#141c28]">
                       <Image
