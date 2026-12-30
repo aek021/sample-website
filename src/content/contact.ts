@@ -56,3 +56,7 @@ export const CONTACT_CONTENT: ContactContent = {
     submitLabel: "Send inquiry",
   },
 };
+
+export const CONTACT_IMAGES = {
+  backgroundImage: "/images/images.jpg",
+} as const;

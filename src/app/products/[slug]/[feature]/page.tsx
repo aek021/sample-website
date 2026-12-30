@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { PRODUCTS_DATA, getProductBySlug } from "@/data/site";
 import { HARDWARE_DEVICES } from "@/data/hardware";
 import { toCapabilitySlug } from "@/components/ProductCapabilitiesGrid";
+import { PRODUCT_FEATURE_PAGE_CONTENT } from "@/content/productFeaturePage";
 
 interface ResolvedFeature {
   eyebrow: string;
@@ -225,11 +226,10 @@ async function FeatureDetailContent({
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact#contact"
+                href={PRODUCT_FEATURE_PAGE_CONTENT.contactContact}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                Request quote
-              </Link>
+                {PRODUCT_FEATURE_PAGE_CONTENT.requestQuote}</Link>
               <Link
                 href={item.backHref}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface"

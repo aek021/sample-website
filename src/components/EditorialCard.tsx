@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EDITORIAL_CARD_CONTENT } from "@/content/editorialCard";
 
 interface EditorialCardProps {
   id?: string;
@@ -21,7 +22,7 @@ export function EditorialCard({
   image,
   imageAlt,
   href,
-  ctaLabel = "Know more",
+  ctaLabel = EDITORIAL_CARD_CONTENT.knowMore,
   imageMode = "cover",
   useEnhancedFilter = false,
   onKnowMore,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { POLICY_PAGE_LAYOUT_CONTENT } from "@/content/policyPageLayout";
 
 export interface PolicySection {
   heading: string;
@@ -81,13 +82,13 @@ export function PolicyPageLayout({
                   href="/"
                   className="inline-flex h-11 items-center justify-center rounded-[5px] border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:border-brand-hover hover:text-brand"
                 >
-                  ← Back to Home
+                  {POLICY_PAGE_LAYOUT_CONTENT.backToHome}
                 </Link>
                 <Link
                   href="/contact#contact"
                   className="inline-flex h-11 items-center justify-center rounded-[5px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                 >
-                  Contact us with questions
+                  {POLICY_PAGE_LAYOUT_CONTENT.contactUsWithQuestions}
                 </Link>
               </div>
             </div>

@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { Footer } from "@/components/Footer";
 import { SERVICES_DATA } from "@/data/services";
+import { SERVICE_DETAIL_PAGE_CONTENT } from "@/content/serviceDetailPage";
 
 export function generateStaticParams() {
   return SERVICES_DATA.map((service) => ({
@@ -122,17 +123,16 @@ async function ServiceDetailContent({
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact#contact"
+                href={SERVICE_DETAIL_PAGE_CONTENT.contactContact}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
                 {service.ctaLabel ?? "Contact us"}
               </Link>
               <Link
-                href="/services"
+                href={SERVICE_DETAIL_PAGE_CONTENT.services}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
               >
-                ← Back to Services
-              </Link>
+                {SERVICE_DETAIL_PAGE_CONTENT.backToServices}</Link>
             </div>
           </div>
         </div>

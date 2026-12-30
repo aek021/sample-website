@@ -39,3 +39,11 @@ export const PRODUCTS_MENU: DropdownItem[] = [
     href: "/products/accessories",
   },
 ];
+
+export const NAV_LABELS = {
+  brandHomeAriaLabel: "Telemko home",
+  primaryNavAriaLabel: "Primary",
+  mobileNavAriaLabel: "Mobile",
+  closeMenuAriaLabel: "Close menu",
+  openMenuAriaLabel: "Open menu",
+} as const;

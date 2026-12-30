@@ -6,7 +6,7 @@ import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 
-import { NAV_CONTENT, PRODUCTS_MENU } from "@/content/navbar";
+import { NAV_CONTENT, NAV_LABELS, PRODUCTS_MENU } from "@/content/navbar";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={handleHomeClick}
-            aria-label="Telemko home"
+            aria-label={NAV_LABELS.brandHomeAriaLabel}
             className="shrink-0"
           >
             <TelemkoLogo variant="dark" />
@@ -52,7 +52,7 @@ export function Navbar() {
           {/* Desktop Navigation — elongated evenly across the full navbar width */}
           <nav
             className="hidden items-center lg:mx-8 lg:flex lg:flex-1 lg:justify-evenly xl:mx-12"
-            aria-label="Primary"
+            aria-label={NAV_LABELS.primaryNavAriaLabel}
           >
             <Link href="/" onClick={handleHomeClick} className={linkClass("/")}>
               {NAV_CONTENT.home}
@@ -159,7 +159,7 @@ export function Navbar() {
           <button
             type="button"
             className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded border border-border text-foreground lg:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? NAV_LABELS.closeMenuAriaLabel : NAV_LABELS.openMenuAriaLabel}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
@@ -178,7 +178,7 @@ export function Navbar() {
         {/* Mobile drawer */}
         {mobileOpen && (
           <div className="border-t border-border bg-background px-6 py-5 lg:hidden">
-            <nav className="flex flex-col gap-2" aria-label="Mobile">
+            <nav className="flex flex-col gap-2" aria-label={NAV_LABELS.mobileNavAriaLabel}>
               <Link
                 href="/"
                 onClick={handleHomeClick}

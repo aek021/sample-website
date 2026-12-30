@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { CONTACT_CONTENT } from "@/content/contact";
+import { CONTACT_CONTENT, CONTACT_IMAGES } from "@/content/contact";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -25,7 +25,7 @@ export function ContactSection() {
     >
       {/* Subtle dark automotive parts texture behind the midnight navy contact section */}
       <Image
-        src="/images/images.jpg"
+        src={CONTACT_IMAGES.backgroundImage}
         alt=""
         fill
         sizes="100vw"

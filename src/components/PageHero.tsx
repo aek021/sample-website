@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { PAGE_HERO_DEFAULTS } from "@/content/pageHero";
+
 export interface PageHeroProps {
   eyebrow?: string;
   title: string;
@@ -17,7 +19,7 @@ export interface PageHeroProps {
 export function PageHero({
   title,
   description,
-  image = "/images/images.jpg",
+  image = PAGE_HERO_DEFAULTS.defaultImage,
   imageAlt = "",
   imageMode = "cover",
   useEnhancedFilter = false,

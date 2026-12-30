@@ -30,3 +30,7 @@ export const FOOTER_CONTENT: FooterContent = {
   termsLabel: "Terms of Service",
   cookieLabel: "Cookie Policy",
 };
+
+export const FOOTER_LABELS = {
+  brandHomeAriaLabel: "Telemko home",
+} as const;

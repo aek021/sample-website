@@ -6,7 +6,7 @@ import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 import { PRODUCTS_DATA } from "@/data/site";
 import { SERVICES_DATA } from "@/data/services";
-import { FOOTER_CONTENT } from "@/content/footer";
+import { FOOTER_CONTENT, FOOTER_LABELS } from "@/content/footer";
 
 export function Footer() {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -18,7 +18,7 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             {/* Brand column */}
             <div>
-              <Link href="/" aria-label="Telemko home" className="inline-block">
+              <Link href="/" aria-label={FOOTER_LABELS.brandHomeAriaLabel} className="inline-block">
                 <TelemkoLogo variant="light" />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
