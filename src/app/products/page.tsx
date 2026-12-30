@@ -20,8 +20,8 @@ export default function ProductsPage() {
           eyebrow="Products"
           title="Hardware, Software & Accessories."
           description="Best quality GPS trackers made in Europe, paired with customer-adjustable monitoring software and scalable telemetry accessories."
-          image="/images/demo parts.jpg"
-          imageAlt="Ruptela Model FM-Eco4 GPS tracking terminal"
+          image="/images/thumb.jpg"
+          imageAlt="Precision automotive hardware inspection and tools"
           useEnhancedFilter
           breadcrumbs={[
             { label: "Home", href: "/" },

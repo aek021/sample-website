@@ -92,8 +92,8 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
       { value: "< 5s", label: "Instant alert delivery" },
       { value: "99.8%", label: "Hardware reliability" },
     ],
-    image: "/demo parts.jpg",
-    imageAlt: "Industrial mechanical components representing durable fleet security hardware",
+    image: "/images/toyota-owner-benefit-masthead-m2.webp",
+    imageAlt: "Technician inspecting a white fleet sedan in a service bay",
   },
   {
     slug: "eu-standard-hardware-fleet-rollout",
@@ -113,9 +113,8 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
       { value: "62%", label: "Lower device downtime" },
       { value: "100%", label: "Fleet standardization" },
     ],
-    image: "/images/ruptela-hero.jpg",
-    imageAlt: "European-made Ruptela Model FM-Eco4 GPS tracker terminal",
-    useEnhancedFilter: true,
+    image: "/images/images.jpg",
+    imageAlt: "Multi-vehicle commercial workshop showcasing standardized fleet hardware rollout",
   },
   {
     slug: "driver-safety-maintenance-savings",
@@ -135,8 +134,8 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
       { value: "31%", label: "Less idle engine time" },
       { value: "24/7", label: "Technical support" },
     ],
-    image: "/images/repairing.avif",
-    imageAlt: "Technician servicing and inspecting fleet vehicle hardware",
+    image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
+    imageAlt: "Technician performing preventive maintenance on a fleet vehicle engine",
   },
   {
     slug: "custom-telemetry-portal-integration",

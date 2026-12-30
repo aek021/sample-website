@@ -27,8 +27,7 @@ const STRENGTHS: StrengthSlide[] = [
     metric: "99.8%",
     description:
       "99.8% build quality of our hardware. European-manufactured tracking devices engineered for demanding commercial fleet duty.",
-    image: "/images/ruptela-hero.jpg",
-    useEnhancedFilter: true,
+    image: "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
   },
   {
     shortTitle: "99.9% Uptime",
@@ -36,7 +35,7 @@ const STRENGTHS: StrengthSlide[] = [
     metric: "99.9%",
     description:
       "Always-on infrastructure so your vehicles, routes, and high-value assets stay visible whenever you need them.",
-    image: "/demo parts.jpg",
+    image: "/images/images.jpg",
   },
   {
     shortTitle: "Track Record",
@@ -50,7 +49,7 @@ const STRENGTHS: StrengthSlide[] = [
     title: "Life-time Product Support",
     description:
       "Long-term assistance from dedicated technical specialists across installation, configuration, and daily operations.",
-    image: "/images/repairing.avif",
+    image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
   },
   {
     shortTitle: "Satisfaction",

@@ -10,11 +10,11 @@ export function SplitHighlight() {
       {/* Left: Crisp studio automotive parts photography matching reference 1 split layout */}
       <div className="relative min-h-[340px] overflow-hidden bg-[#1e2329] lg:min-h-[460px]">
         <Image
-          src="/images/repairing.avif"
-          alt="Trained technician inspecting and calibrating vehicle fleet hardware"
+          src="/images/images (1).jpg"
+          alt="Trained Telemko technician smiling in a modern vehicle service bay"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover object-center brightness-[0.9] contrast-[1.04]"
+          className="object-cover object-top brightness-[0.94] contrast-[1.03]"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06132b]/82 via-[#06132b]/18 to-transparent"

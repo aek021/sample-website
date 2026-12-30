@@ -41,25 +41,23 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     longDescription:
       "Built in Lithuania (EU) to strict automotive and industrial standards, Telemko tracking terminals deliver dependable positioning, resilient 12/24V power protection, and accurate telemetry across trucks, commercial vans, buses, and heavy equipment.",
     image: "/images/digitalized.jpg",
-    imageAlt: "European-made Ruptela Model FM-Eco4 GPS tracker hardware",
+    imageAlt: "Technician configuring European GPS tracking hardware with diagnostic laptop",
     imageMode: "cover",
-    useEnhancedFilter: true,
     specs: ["Made in Lithuania (EU)", "GPS / GLONASS / GSM", "12/24V DC"],
     capabilities: [
       {
         title: "Dual GNSS Accuracy",
         description:
           "Combines GPS and GLONASS positioning for fast lock times and dependable coordinates in dense urban and highway corridors.",
-        image: "/images/parts3.jpg",
-        imageAlt: "Ruptela GPS and GLONASS hardware terminal",
-        useEnhancedFilter: true,
+        image: "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
+        imageAlt: "Technical vehicle engine inspection for GPS hardware fitment",
       },
       {
         title: "Automotive Certification",
         description:
           "Manufactured in Europe with CE and E26 certification to endure vibration, voltage spikes, and daily commercial fleet duty.",
-        image: "/demo parts.jpg",
-        imageAlt: "Industrial automotive mechanical components",
+        image: "/images/images.jpg",
+        imageAlt: "Commercial vehicles serviced inside a multi-bay workshop",
       },
       {
         title: "Flexible I/O Support",
@@ -72,8 +70,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "Low Power Architecture",
         description:
           "Optimized standby power consumption protects vehicle batteries during extended parking or idle schedules.",
-        image: "/images/repairing.avif",
-        imageAlt: "Technician servicing vehicle wheel and sensor assembly",
+        image: "/images/thumb.jpg",
+        imageAlt: "Technician inspecting vehicle engine electronics with wrench",
       },
     ],
     techSpecs: [
@@ -122,8 +120,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "Eco Drive",
         description:
           "Eco Drive automatically rates all your drivers based on driving style, wasted fuel and efficiency.",
-        image: "/images/repairing.avif",
-        imageAlt: "Reducing vehicle wear and improving fleet efficiency",
+        image: "/images/toyota-owner-benefit-masthead-m2.webp",
+        imageAlt: "Technician inspecting a fleet sedan in a service bay",
       },
       {
         title: "Reporting and KPIs",
@@ -143,25 +141,22 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "CANbus Reading",
         description:
           "Detailed data directly from a vehicle’s on-board computer (CANbus) can be viewed and decisions can be taken accordingly.",
-        image: "/images/ruptela-hero.jpg",
-        imageAlt: "CANbus vehicle data integration on Ruptela telematics unit",
-        useEnhancedFilter: true,
+        image: "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
+        imageAlt: "On-board vehicle engine inspection and CANbus diagnostics",
       },
       {
         title: "Tachograph & Time Analysis",
         description:
           "Remotely download tachograph unit and driver card data. Manage drivers' work and rest time periods.",
-        image: "/images/gps-wiring.jpg",
-        imageAlt: "Connected hardware supporting remote tachograph downloads",
-        useEnhancedFilter: true,
+        image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
+        imageAlt: "Technician servicing connected vehicle systems",
       },
       {
         title: "Connect Your Data",
         description:
           "Our platform will connect your drivers, vehicles, tasks, routes, KPIs and all other data in a single platform. TelemkoTrack also has an API which allows integration with other systems, webservices and platforms.",
-        image: "/images/gps-pinout.jpg",
-        imageAlt: "Unified telemetry data interfaces and API connectivity",
-        useEnhancedFilter: true,
+        image: "/images/images.jpg",
+        imageAlt: "Connected multi-vehicle fleet inside a modern service bay",
       },
     ],
     techSpecs: [
@@ -206,16 +201,15 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "Industrial Wiring Kits",
         description:
           "Color-coded, heat-resistant installation harnesses designed for clean, tamper-resistant fitment by trained technicians.",
-        image: "/images/gps-wiring.jpg",
-        imageAlt: "Industrial vehicle wiring and harness closeup",
-        useEnhancedFilter: true,
+        image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
+        imageAlt: "Technician installing industrial vehicle wiring and connectors",
       },
       {
         title: "Peripheral Data Modules",
         description:
           "Scale from basic tracking setups to advanced analytics with expandable digital, analog, and serial peripheral connections.",
-        image: "/images/repairing.avif",
-        imageAlt: "Technician calibrating vehicle sensor equipment",
+        image: "/images/thumb.jpg",
+        imageAlt: "Close-up of vehicle engine hardware and sensor maintenance",
       },
     ],
     techSpecs: [

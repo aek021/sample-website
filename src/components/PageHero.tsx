@@ -17,7 +17,7 @@ interface PageHeroProps {
 export function PageHero({
   title,
   description,
-  image = "/demo parts.jpg",
+  image = "/images/images.jpg",
   imageAlt = "",
   imageMode = "cover",
   useEnhancedFilter = false,

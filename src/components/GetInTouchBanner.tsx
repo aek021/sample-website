@@ -22,7 +22,7 @@ export function GetInTouchBanner({
       className="relative isolate overflow-hidden border-t border-white/10 bg-navy py-16 text-white lg:py-20"
     >
       <Image
-        src="/demo parts.jpg"
+        src="/images/images.jpg"
         alt=""
         fill
         sizes="100vw"

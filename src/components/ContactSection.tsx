@@ -23,7 +23,7 @@ export function ContactSection() {
     >
       {/* Subtle dark automotive parts texture behind the midnight navy contact section */}
       <Image
-        src="/demo parts.jpg"
+        src="/images/images.jpg"
         alt=""
         fill
         sizes="100vw"

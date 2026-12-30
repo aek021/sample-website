@@ -21,8 +21,8 @@ const SLIDES: HeroSlide[] = [
       "Made in Europe.",
     ctaLabel: "Contact Us",
     ctaHref: "/contact#contact",
-    image: "/demo parts.jpg",
-    imageAlt: "Precision industrial vehicle parts and mechanical components",
+    image: "/images/images.jpg",
+    imageAlt: "Commercial vehicles inside a modern multi-bay automotive service center",
   },
   {
     headline: "Fuel Monitoring And Control",

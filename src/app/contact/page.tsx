@@ -19,8 +19,8 @@ export default function ContactPage() {
           eyebrow="Contact"
           title="Get in touch with Telemko."
           description="Reach out for product specifications, custom software planning, installation scheduling, or 24/7 customer support."
-          image="/demo parts.jpg"
-          imageAlt="Industrial automotive components"
+          image="/images/images (1).jpg"
+          imageAlt="Friendly Telemko specialist ready to help your fleet"
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Contact" },

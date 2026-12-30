@@ -18,9 +18,8 @@ const SERVICES: ServiceItem[] = [
     title: "Quality Products",
     description:
       "From our software to hardware, all are made by high class Engineers from Europe with 99.8% build quality.",
-    image: "/images/ruptela-hero.jpg",
-    imageAlt: "European-made Ruptela Model FM-Eco4 GPS tracker terminal",
-    useEnhancedFilter: true,
+    image: "/images/thumb.jpg",
+    imageAlt: "Precision vehicle hardware inspection and maintenance",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <rect x="8" y="8" width="13" height="13" rx="3" stroke="currentColor" strokeWidth="2.1" />
@@ -56,8 +55,8 @@ const SERVICES: ServiceItem[] = [
     title: "24/7 Support",
     description:
       "We are all about customer service. Get all the support you need wherever and whenever needed.",
-    image: "/images/customer satisfaction.jpg",
-    imageAlt: "Customer consulting with a dedicated service specialist",
+    image: "/images/images (1).jpg",
+    imageAlt: "Friendly service specialist ready for 24/7 customer support",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <rect x="8" y="9" width="32" height="11" rx="2.5" stroke="currentColor" strokeWidth="2.1" />
@@ -70,8 +69,8 @@ const SERVICES: ServiceItem[] = [
     title: "Professional Installation",
     description:
       "Trained professionals will install the required hardware in your vehicle.",
-    image: "/images/repairing.avif",
-    imageAlt: "Trained technician calibrating vehicle hardware and sensors",
+    image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
+    imageAlt: "Trained professional installing hardware inside a vehicle engine bay",
     icon: (
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path

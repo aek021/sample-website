@@ -33,9 +33,8 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Advanced GPS tracker built for heavy vehicles with direct CANbus (FMS) data reading and RS232/RS485 peripheral interfaces.",
     targetUse: "Trucks, tippers, heavy machinery, and long-haul commercial fleets",
-    image: "/images/ruptela-hero.jpg",
-    imageAlt: "Ruptela FM-Pro4 European GPS tracking terminal",
-    useEnhancedFilter: true,
+    image: "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
+    imageAlt: "Technical inspection of heavy vehicle engine systems for Ruptela FM-Pro4",
     features: [
       "Direct CANbus (FMS) vehicle parameter reading",
       "RS232 and RS485 serial interfaces for fuel sensors & ID readers",
@@ -59,9 +58,8 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Rugged IP67 waterproof and dustproof tracker with backup battery, fuel monitoring support, and remote engine blocking.",
     targetUse: "Standard commercial vehicles, exposed trailers, motorcycles, and outdoor equipment",
-    image: "/images/gps-wiring.jpg",
-    imageAlt: "Rugged Ruptela FM-Eco4+ S tracker wiring and hardware setup",
-    useEnhancedFilter: true,
+    image: "/images/thumb.jpg",
+    imageAlt: "Engine bay inspection and rugged tracker installation for Ruptela FM-Eco4+ S",
     features: [
       "IP67-certified waterproof and dustproof protective housing",
       "Internal backup battery triggers tamper & disconnection alerts",
@@ -110,8 +108,8 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Professional fleet tracker with dual-SIM redundancy, internal GSM and external GNSS antennas, and extended data transfer.",
     targetUse: "Cross-border logistics, interstate transport, and commercial fleets",
-    image: "/images/record.jpg",
-    imageAlt: "Fleet technician inspecting Teltonika FMB125 tracking logs on tablet",
+    image: "/images/images.jpg",
+    imageAlt: "Multiple commercial fleet vehicles inside a professional service workshop",
     features: [
       "Dual-SIM functionality for reliable cross-border tracking",
       "External GNSS antenna for superior signal in challenging mounts",
@@ -135,9 +133,8 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Easy plug-and-track real-time OBD tracker with Bluetooth connectivity, Micro SD card support, and anti-theft protection.",
     targetUse: "Fast deployments, light commercial cars, leasing, and OBD diagnostics",
-    image: "/images/parts3.jpg",
-    imageAlt: "Compact automotive hardware and plug-and-track OBD accessories",
-    imageMode: "contain-light",
+    image: "/images/toyota-owner-benefit-masthead-m2.webp",
+    imageAlt: "Technician inspecting a sedan in a bright service bay",
     features: [
       "Simple plug-and-track installation via vehicle OBD port",
       "Reads on-board computer parameters including speed & RPM",
