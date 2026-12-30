@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-interface PageHeroProps {
+export interface PageHeroProps {
   eyebrow?: string;
   title: string;
   description: string;

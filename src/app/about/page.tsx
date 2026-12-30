@@ -4,24 +4,16 @@ import { PageHero } from "@/components/PageHero";
 import { AboutSection } from "@/components/AboutSection";
 import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { Footer } from "@/components/Footer";
+import { ABOUT_PAGE } from "@/content/aboutPage";
 
-export const metadata: Metadata = {
-  title: "About Us — Telemko | Monitoring Assets",
-  description:
-    "Learn about Telemko's dedication to exceptional quality GPS tracking products, European engineering standards, and customer service.",
-};
+export const metadata: Metadata = ABOUT_PAGE.metadata;
 
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        <PageHero
-          title="Redefine Logistics"
-          description="Telemko is a telematics-based company delivering GPS tracking, real-time vehicle monitoring, and exceptional customer service."
-          image="/images/customer satisfaction.jpg"
-          imageAlt="Telemko service specialist consulting with a fleet customer"
-        />
+        <PageHero {...ABOUT_PAGE.hero} />
         <AboutSection compactTop />
         <GetInTouchBanner />
       </main>

@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { HERO_CONTENT } from "@/content/hero";
+
 export function HeroCarousel() {
   return (
     <section
-      id="home"
+      id={HERO_CONTENT.id}
       className="relative isolate flex min-h-[540px] w-full items-center overflow-hidden bg-[#1a1f26] sm:min-h-[600px] lg:min-h-[640px]"
     >
       {/* Crisp full-bleed background photo */}
       <Image
-        src="/images/images.jpg"
-        alt="Commercial fleet vehicles inside a modern automotive service center"
+        src={HERO_CONTENT.image}
+        alt={HERO_CONTENT.imageAlt}
         fill
         priority
         sizes="100vw"
@@ -63,25 +65,25 @@ export function HeroCarousel() {
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 py-20 lg:px-10">
         <div className="max-w-[740px]">
           <h1 className="text-4xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl lg:text-[60px]">
-            Welcome to Telemko!
+            {HERO_CONTENT.heading}
           </h1>
 
           <p className="mt-6 max-w-[620px] text-lg leading-[1.6] text-white/88 sm:text-[22px]">
-            We offer a complete transport management solution.
+            {HERO_CONTENT.description}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href="/contact#contact"
+              href={HERO_CONTENT.primaryCta.href}
               className="inline-flex h-12 items-center justify-center rounded-[4px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
             >
-              Contact Us
+              {HERO_CONTENT.primaryCta.label}
             </Link>
             <Link
-              href="/products"
+              href={HERO_CONTENT.secondaryCta.href}
               className="inline-flex h-12 items-center justify-center rounded-[4px] border border-white/35 bg-white/10 px-8 text-[15px] font-semibold text-white backdrop-blur-xs transition-colors hover:border-brand-hover hover:bg-brand-hover/20"
             >
-              Explore Products
+              {HERO_CONTENT.secondaryCta.label}
             </Link>
           </div>
         </div>

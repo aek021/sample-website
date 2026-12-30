@@ -1,26 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const PILLARS = [
-  {
-    title: "Software & Hardware",
-    items: ["Made in Europe", "99.8% Build Quality", "Easy to Use"],
-  },
-  {
-    title: "Connectivity & Support",
-    items: [
-      "Lifetime Support",
-      "Installed by trained professionals",
-      "Hassle-free customer support",
-    ],
-  },
-];
-
-const PROMISE_VALUES = [
-  "Reliability",
-  "Exceptional Customer Service",
-  "World Class Quality",
-];
+import { ABOUT_CONTENT, PILLARS, PROMISE_VALUES } from "@/content/about";
 
 export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
   return (
@@ -35,27 +16,23 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              About Telemko
+              {ABOUT_CONTENT.eyebrow}
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
-              Redefine Logistics.
+              {ABOUT_CONTENT.heading}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              We are a telematics-based company delivering GPS tracking and
-              real-time vehicle monitoring—helping businesses lower vehicle
-              expenses, reduce risk, and increase revenue.
+              {ABOUT_CONTENT.paragraphs[0]}
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Our complete transport management solution works as one integrated
-              system: European GPS hardware and accessories, real-time monitoring
-              software, connectivity, and dedicated support.
+              {ABOUT_CONTENT.paragraphs[1]}
             </p>
 
             {/* Hardware + Software + Accessories + Support = Full Solution diagram */}
             <div className="relative mt-7 aspect-[16/9] w-full max-w-md overflow-hidden">
               <Image
-                src="/images/image.png"
-                alt="Hardware plus Software plus Accessories plus Support equals Full Solution"
+                src={ABOUT_CONTENT.diagramImage}
+                alt={ABOUT_CONTENT.diagramAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 448px"
                 className="object-contain object-left mix-blend-multiply"
@@ -64,16 +41,16 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/contact#contact"
+                href={ABOUT_CONTENT.primaryCta.href}
                 className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                Contact our team
+                {ABOUT_CONTENT.primaryCta.label}
               </Link>
               <Link
-                href="/products/hardware"
+                href={ABOUT_CONTENT.secondaryCta.href}
                 className="inline-flex h-11 items-center justify-center rounded-[4px] border border-border-strong bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
               >
-                Explore hardware
+                {ABOUT_CONTENT.secondaryCta.label}
               </Link>
             </div>
           </div>
@@ -82,8 +59,8 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
             {/* Pure-white vehicle parts illustration seamlessly blended onto the section */}
             <div className="relative mx-auto aspect-[16/8] w-full max-w-xl overflow-hidden">
               <Image
-                src="/parts 2.jpg"
-                alt="Exploded vehicle silhouette assembled from precision automotive components"
+                src={ABOUT_CONTENT.illustrationImage}
+                alt={ABOUT_CONTENT.illustrationAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 520px"
                 className="object-contain object-center mix-blend-multiply"
@@ -131,22 +108,19 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-[10px] border border-border bg-white p-7">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-              Our Mission
+              {ABOUT_CONTENT.missionLabel}
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">
-              “We support our customers to reduce costs, save time and improve
-              their efficiency by providing integrated transport telematics
-              solutions with exceptional customer experience.”
+              {ABOUT_CONTENT.mission}
             </p>
           </div>
 
           <div className="rounded-[10px] border border-border bg-white p-7">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-              Our Promise
+              {ABOUT_CONTENT.promiseLabel}
             </p>
             <p className="mt-3 text-sm text-muted">
-              Dedicated to delivering the best service focused on three core
-              characteristics:
+              {ABOUT_CONTENT.promiseIntro}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {PROMISE_VALUES.map((value) => (
