@@ -55,7 +55,7 @@ export function ProductsSection() {
   return (
     <section
       id="products"
-      className="bg-background py-20 lg:py-24 scroll-mt-20"
+      className="border-y border-border bg-surface py-20 lg:py-24 scroll-mt-20"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">

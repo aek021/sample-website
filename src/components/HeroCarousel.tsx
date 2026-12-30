@@ -17,27 +17,27 @@ const SLIDES: HeroSlide[] = [
   {
     headline: "Best Quality GPS Trackers",
     subline:
-      "Made in Europe. A reliable GPS/GLONASS/GSM asset monitoring solution uniting real-time location tracking, telemetry inputs, and fleet visibility in one durable platform.",
+      "Made in Europe.",
     ctaLabel: "Contact Us",
-    ctaHref: "#products",
+    ctaHref: "#contact",
     image: "/demo parts.jpg",
     imageAlt: "Precision industrial vehicle parts and mechanical components",
   },
   {
-    headline: "Precision Asset Monitoring for Every Fleet",
+    headline: "Fuel Monitoring And Control",
     subline:
-      "Engineered for commercial vehicles, heavy machinery, and critical cargo with industrial 12/24V wiring compatibility and dependable GSM connectivity.",
+      "Monitor FUel tank, Save from Fuel Theft and Maximize Profit.",
     ctaLabel: "Contact Us",
-    ctaHref: "#services",
+    ctaHref: "#contact",
     image: "/parts.jpg",
     imageAlt: "Studio display of automotive brakes, suspension, and fleet hardware parts",
   },
   {
-    headline: "Built with Industrial Telemetry Inputs",
+    headline: "GPS Tracking Platform",
     subline:
-      "Monitor ignition status, digital inputs, analog sensors, and peripheral connections directly from a compact European-engineered terminal.",
+      "Optimise Costs, increase effeciency and save time.",
     ctaLabel: "Contact Us",
-    ctaHref: "#specifications",
+    ctaHref: "#contact",
     image: "/images/ruptela-hero.jpg",
     imageAlt: "Close-up of the European-made Ruptela FM-Eco4 GPS tracker terminal",
     useEnhancedFilter: true,

@@ -1,165 +1,274 @@
-interface ReasonItem {
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+interface StrengthSlide {
+  shortTitle: string;
   title: string;
   description: string;
-  badge?: string;
-  icon: React.ReactNode;
+  image: string;
+  useEnhancedFilter?: boolean;
+  metric?: string;
 }
 
-const REASONS: ReasonItem[] = [
+const STRENGTHS: StrengthSlide[] = [
   {
-    title: "Custom Software to fulfill each client’s unique need",
+    shortTitle: "Custom Software",
+    title: "Custom Software",
     description:
-      "Tailored dashboards, alerts, and reporting built around how your transport business operates.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6.5l-3 11"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+      "Custom software to fulfill each client’s unique need—tailored dashboards, alerts, and reporting built around your transport business.",
+    image: "/images/gps-pinout.jpg",
+    useEnhancedFilter: true,
   },
   {
-    title: "99.8% build quality of our hardware",
-    badge: "99.8%",
+    shortTitle: "99.8% Hardware",
+    title: "99.8% Hardware Quality",
+    metric: "99.8%",
     description:
-      "European-manufactured tracking devices built to withstand continuous commercial fleet duty.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.8" />
-        <path
-          d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+      "99.8% build quality of our hardware. European-manufactured tracking devices engineered for demanding commercial fleet duty.",
+    image: "/images/ruptela-hero.jpg",
+    useEnhancedFilter: true,
   },
   {
-    title: "99.9% server uptime",
-    badge: "99.9%",
+    shortTitle: "99.9% Uptime",
+    title: "99.9% Server Uptime",
+    metric: "99.9%",
     description:
-      "Always-on infrastructure so your vehicles and assets stay visible whenever you need them.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-        <rect x="4" y="14" width="16" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="8" cy="7" r="1" fill="currentColor" />
-        <circle cx="8" cy="17" r="1" fill="currentColor" />
-      </svg>
-    ),
+      "Always-on infrastructure so your vehicles, routes, and high-value assets stay visible whenever you need them.",
+    image: "/demo parts.jpg",
   },
   {
+    shortTitle: "Track Record",
     title: "A Proven Track Record",
     description:
-      "Trusted by fleet managers and transport operators to keep vehicles under complete control.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M4 17l5-5 4 4 7-8"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M16 8h4v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+      "Trusted by fleet managers and transport operators to maximize profit and keep every vehicle under control.",
+    image: "/parts.jpg",
   },
   {
+    shortTitle: "Lifetime Support",
     title: "Life-time Product Support",
     description:
-      "Long-term assistance from our dedicated technical specialists across every deployment.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M4 13a8 8 0 0116 0v3a2 2 0 01-2 2h-1.5v-5H20M4 13h3.5v5H6a2 2 0 01-2-2v-3z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+      "Long-term assistance from dedicated technical specialists across installation, configuration, and daily operations.",
+    image: "/images/gps-wiring.jpg",
+    useEnhancedFilter: true,
   },
   {
+    shortTitle: "Satisfaction",
     title: "Satisfaction Guaranteed",
-    description:
-      "Focused on measurable fleet value, dependable service, and lasting customer trust.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M9 12l2 2 4-4.5"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+    description : "",
+    image: "/demo parts.jpg",
   },
 ];
 
+const VISIBLE_DESKTOP = 4;
+
 export function WhyChooseUsSection() {
+  const [activeIndex, setActiveIndex] = useState(1);
+  const [startIndex, setStartIndex] = useState(0);
+
+  const maxStart = STRENGTHS.length - VISIBLE_DESKTOP;
+  const visibleItems = STRENGTHS.slice(startIndex, startIndex + VISIBLE_DESKTOP);
+  const activeSlide = STRENGTHS[activeIndex];
+
+  const handlePrev = () => {
+    const nextActive = activeIndex === 0 ? STRENGTHS.length - 1 : activeIndex - 1;
+    setActiveIndex(nextActive);
+    if (nextActive < startIndex) {
+      setStartIndex(nextActive);
+    } else if (nextActive >= startIndex + VISIBLE_DESKTOP) {
+      setStartIndex(Math.min(maxStart, nextActive - VISIBLE_DESKTOP + 1));
+    }
+  };
+
+  const handleNext = () => {
+    const nextActive = activeIndex === STRENGTHS.length - 1 ? 0 : activeIndex + 1;
+    setActiveIndex(nextActive);
+    if (nextActive < startIndex) {
+      setStartIndex(nextActive);
+    } else if (nextActive >= startIndex + VISIBLE_DESKTOP) {
+      setStartIndex(Math.min(maxStart, nextActive - VISIBLE_DESKTOP + 1));
+    }
+  };
+
   return (
     <section
       id="why-choose-us"
-      className="border-y border-border bg-surface py-20 lg:py-24 scroll-mt-20"
+      className="relative isolate w-full overflow-hidden bg-[#06132b] text-white scroll-mt-20"
     >
-      <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Why Telemko
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl">
-              Why Choose Us?
-            </h2>
-          </div>
+      {/* Dynamic full-bleed background photo echoing the reference showcase */}
+      <Image
+        key={`${activeSlide.image}-${activeIndex}`}
+        src={activeSlide.image}
+        alt=""
+        fill
+        sizes="100vw"
+        aria-hidden="true"
+        className={`pointer-events-none object-cover object-center transition-opacity duration-500 ${
+          activeSlide.useEnhancedFilter
+            ? "hardware-photo opacity-80"
+            : "brightness-[0.55] contrast-[1.08]"
+        }`}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06132b]/75 via-[#06132b]/50 to-[#06132b]/88"
+        aria-hidden="true"
+      />
 
-          <p className="text-[15px] leading-relaxed text-muted sm:text-base">
-            Telemko is dedicated to providing clients with exceptional quality
-            products and best customer service. We help our clients to maximize
-            profit in their transport business and keep all their vehicles under
-            control.
-          </p>
-        </div>
+      {/* Big editorial section heading positioned like "Industries" in the reference */}
+      <div className="pointer-events-none absolute top-7 right-6 left-6 z-20 mx-auto max-w-[1440px] lg:top-8 lg:right-12 lg:left-12">
+        <h2 className="text-4xl font-bold leading-none tracking-[-0.03em] text-white sm:text-6xl lg:text-[72px]">
+          Why Choose Us?
+        </h2>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+          
+        </p>
+      </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {REASONS.map((item) => (
-            <article
+      {/* Left / Right edge navigation arrows matching the reference */}
+      <button
+        type="button"
+        onClick={handlePrev}
+        aria-label="Previous strength"
+        className="absolute top-1/2 left-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white lg:left-5"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M19 12H5M11 6l-6 6 6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        onClick={handleNext}
+        aria-label="Next strength"
+        className="absolute top-1/2 right-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white lg:right-5"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      {/* Desktop 4-column full-height interactive vertical dividers */}
+      <div className="relative z-10 hidden min-h-[620px] grid-cols-4 lg:grid xl:min-h-[660px]">
+        {visibleItems.map((item, visibleIdx) => {
+          const globalIdx = startIndex + visibleIdx;
+          const isActive = activeIndex === globalIdx;
+          const isLast = visibleIdx === visibleItems.length - 1;
+
+          return (
+            <div
               key={item.title}
-              className="group rounded-md border border-border bg-background p-7 transition-all hover:border-brand/45 hover:shadow-[0_14px_40px_-24px_rgba(0,82,236,0.3)]"
+              onMouseEnter={() => setActiveIndex(globalIdx)}
+              onClick={() => setActiveIndex(globalIdx)}
+              onFocus={() => setActiveIndex(globalIdx)}
+              tabIndex={0}
+              role="button"
+              aria-pressed={isActive}
+              className={`group flex h-full cursor-pointer flex-col justify-end px-10 pb-10 pt-44 outline-none transition-colors duration-300 xl:px-12 ${
+                !isLast ? "border-r border-white/35" : ""
+              } ${isActive ? "bg-[#06132b]/35" : "hover:bg-white/[0.04]"}`}
             >
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-[4px] bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                  {item.icon}
+              {isActive ? (
+                <div className="transition-all duration-300">
+                  <div className="h-[2px] w-full bg-white/90" aria-hidden="true" />
+                  {item.metric && (
+                    <span className="mt-4 inline-block font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#6aa3ff]">
+                      {item.metric} Verified Standard
+                    </span>
+                  )}
+                  <h3 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-[1.6] text-white/90">
+                    {item.description}
+                  </p>
+                  <a
+                    href="#contact"
+                    className="mt-7 inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                  >
+                    Know more
+                  </a>
                 </div>
-                {item.badge && (
-                  <span className="font-mono text-2xl font-bold tracking-tight text-brand">
-                    {item.badge}
-                  </span>
+              ) : (
+                <div className="pt-4 transition-all duration-300">
+                  <h3 className="text-xl font-bold tracking-tight text-white/90 transition-colors group-hover:text-white">
+                    {item.shortTitle}
+                  </h3>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tablet / Mobile responsive layout */}
+      <div className="relative z-10 px-6 pt-40 pb-14 sm:pt-44 lg:hidden">
+        <div className="grid grid-cols-1 divide-y divide-white/25 border-y border-white/25 sm:grid-cols-2 sm:divide-y-0">
+          {STRENGTHS.map((item, idx) => {
+            const isActive = activeIndex === idx;
+            return (
+              <div
+                key={item.title}
+                onClick={() => setActiveIndex(idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") setActiveIndex(idx);
+                }}
+                className={`cursor-pointer p-5 transition-colors sm:border-b sm:border-white/20 ${
+                  isActive ? "bg-[#06132b]/65" : "hover:bg-white/5"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                  {item.metric && (
+                    <span className="font-mono text-xs font-semibold text-[#6aa3ff]">
+                      {item.metric}
+                    </span>
+                  )}
+                </div>
+                {isActive && (
+                  <div className="mt-3">
+                    <div className="mb-3 h-[2px] w-16 bg-white/85" aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-white/85">
+                      {item.description}
+                    </p>
+                    <a
+                      href="#contact"
+                      className="mt-5 inline-flex h-10 items-center justify-center rounded-[4px] bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover"
+                    >
+                      Know more
+                    </a>
+                  </div>
                 )}
               </div>
-
-              <h3 className="mt-5 text-[17px] font-bold leading-snug tracking-tight text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {item.description}
-              </p>
-            </article>
-          ))}
+            );
+          })}
         </div>
+      </div>
+
+      {/* Subtle slide position counter on desktop */}
+      <div className="pointer-events-none absolute right-10 bottom-4 z-20 hidden items-center gap-1.5 lg:flex">
+        {STRENGTHS.map((item, idx) => (
+          <span
+            key={item.title}
+            className={`h-1 rounded-full transition-all ${
+              idx === activeIndex ? "w-6 bg-brand" : "w-2 bg-white/35"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

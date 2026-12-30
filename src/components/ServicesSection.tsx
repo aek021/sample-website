@@ -106,10 +106,6 @@ export function ServicesSection() {
               Built for fleets that demand reliability.
             </h2>
           </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-muted">
-            Hover or select any service to explore how Telemko supports your
-            vehicles from installation to daily operations.
-          </p>
         </div>
 
         {/* 4-column interactive editorial cards matching the reference image */}

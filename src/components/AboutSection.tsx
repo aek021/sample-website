@@ -9,7 +9,7 @@ const HIGHLIGHTS = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="bg-background py-20 lg:py-24 scroll-mt-20">
+    <section id="about" className="border-t border-border bg-surface py-20 lg:py-24 scroll-mt-20">
       <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-10">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -62,7 +62,7 @@ export function AboutSection() {
             {HIGHLIGHTS.map((item) => (
               <div
                 key={item.label}
-                className="rounded-md border border-border bg-surface p-5 sm:p-6"
+                className="rounded-md border border-border bg-background p-5 sm:p-6"
               >
                 <p className="font-mono text-2xl font-bold tracking-tight text-brand sm:text-3xl">
                   {item.value}

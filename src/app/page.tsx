@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { SplitHighlight } from "@/components/SplitHighlight";
 import { ServicesSection } from "@/components/ServicesSection";
-import { SolutionsSection } from "@/components/SolutionsSection";
 import { ProductsSection } from "@/components/ProductsSection";
 import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -17,7 +16,6 @@ export default function Home() {
         <HeroCarousel />
         <SplitHighlight />
         <ServicesSection />
-        <SolutionsSection />
         <ProductsSection />
         <WhyChooseUsSection />
         <AboutSection />
