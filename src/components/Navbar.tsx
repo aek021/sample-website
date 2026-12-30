@@ -99,6 +99,16 @@ export function Navbar() {
 
               {productsOpen && (
                 <div className="absolute top-full left-0 w-72 rounded-md border border-border bg-background p-2 shadow-xl">
+                  <div className="mb-1 border-b border-border pb-1">
+                    <Link
+                      href="/products"
+                      onClick={() => setProductsOpen(false)}
+                      className="flex items-center justify-between rounded px-3 py-2 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
+                    >
+                      <span>All Products</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                   {PRODUCTS_MENU.map((item) => (
                     <Link
                       key={item.label}
