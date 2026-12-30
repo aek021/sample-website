@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
+import { DETAIL_MODAL_CONTENT } from "@/content/detailModal";
 
 export interface DetailModalItem {
   id: string;
@@ -80,7 +81,7 @@ export function DetailModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close details"
+          aria-label={DETAIL_MODAL_CONTENT.closeDetails}
           className="absolute top-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-[5px] border border-border bg-white text-foreground shadow-sm transition-colors hover:border-brand hover:text-brand"
         >
           <svg
@@ -156,8 +157,7 @@ export function DetailModal({
           <div className="flex flex-col justify-between p-6 sm:p-8">
             <div>
               <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-                Key Details
-              </h4>
+                {DETAIL_MODAL_CONTENT.keyDetails}</h4>
               <ul className="mt-3 space-y-2.5 text-sm text-foreground/90">
                 {item.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2.5">
@@ -183,8 +183,7 @@ export function DetailModal({
               {item.specs && item.specs.length > 0 && (
                 <>
                   <h4 className="mt-7 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-                    Overview
-                  </h4>
+                    {DETAIL_MODAL_CONTENT.overview}</h4>
                   <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 border-t border-border pt-4 sm:grid-cols-2">
                     {item.specs.map((spec) => (
                       <div key={spec.label}>
@@ -212,7 +211,7 @@ export function DetailModal({
                         (activeIndex - 1 + items.length) % items.length
                       )
                     }
-                    aria-label="Previous item"
+                    aria-label={DETAIL_MODAL_CONTENT.previousItem}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-border-strong text-foreground transition-colors hover:border-brand hover:text-brand"
                   >
                     <svg
@@ -236,7 +235,7 @@ export function DetailModal({
                     onClick={() =>
                       onSelectIndex((activeIndex + 1) % items.length)
                     }
-                    aria-label="Next item"
+                    aria-label={DETAIL_MODAL_CONTENT.nextItem}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-border-strong text-foreground transition-colors hover:border-brand hover:text-brand"
                   >
                     <svg
@@ -261,11 +260,11 @@ export function DetailModal({
               )}
 
               <Link
-                href={item.ctaHref ?? "/contact#contact"}
+                href={item.ctaHref ?? DETAIL_MODAL_CONTENT.defaultCtaHref}
                 onClick={onClose}
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[5px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                <span>{item.ctaLabel ?? "Contact us"}</span>
+                <span>{item.ctaLabel ?? DETAIL_MODAL_CONTENT.defaultCtaLabel}</span>
                 <svg
                   width="13"
                   height="13"

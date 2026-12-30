@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LOGIN_MODAL_CONTENT, LOGIN_MODAL_MESSAGES } from "@/content/loginModal";
 
 interface LoginModalProps {
   open: boolean;
@@ -17,7 +18,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) return;
-    setMessage("Demo portal preview — please contact your Telemko account manager for live credentials.");
+    setMessage(LOGIN_MODAL_MESSAGES.demoNotice);
   };
 
   return (
@@ -35,19 +36,17 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
-              Client Portal
-            </p>
+              {LOGIN_MODAL_CONTENT.clientPortal}</p>
             <h2
               id="login-modal-title"
               className="mt-1 text-2xl font-bold tracking-tight text-foreground"
             >
-              Sign in to Telemko
-            </h2>
+              {LOGIN_MODAL_CONTENT.signInToTelemko}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close login modal"
+            aria-label={LOGIN_MODAL_CONTENT.closeLoginModal}
             className="inline-flex h-8 w-8 items-center justify-center rounded text-muted transition-colors hover:bg-surface hover:text-foreground"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -59,8 +58,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="portal-email" className="mb-1.5 block text-xs font-semibold text-foreground">
-              Work Email
-            </label>
+              {LOGIN_MODAL_CONTENT.workEmail}</label>
             <input
               id="portal-email"
               type="email"
@@ -70,14 +68,13 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 setEmail(e.target.value);
                 setMessage(null);
               }}
-              placeholder="name@company.com"
+              placeholder={LOGIN_MODAL_CONTENT.nameCompanyCom}
               className="h-11 w-full rounded border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
             />
           </div>
           <div>
             <label htmlFor="portal-password" className="mb-1.5 block text-xs font-semibold text-foreground">
-              Password
-            </label>
+              {LOGIN_MODAL_CONTENT.password}</label>
             <input
               id="portal-password"
               type="password"
@@ -87,7 +84,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 setPassword(e.target.value);
                 setMessage(null);
               }}
-              placeholder="Enter your password"
+              placeholder={LOGIN_MODAL_CONTENT.enterYourPassword}
               className="h-11 w-full rounded border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
             />
           </div>
@@ -102,8 +99,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
             type="submit"
             className="inline-flex h-11 w-full items-center justify-center rounded-[4px] bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
           >
-            Login
-          </button>
+            {LOGIN_MODAL_CONTENT.login}</button>
         </form>
       </div>
     </div>

@@ -9,6 +9,7 @@ import { ProductCapabilitiesGrid } from "@/components/ProductCapabilitiesGrid";
 import { HardwareShowcase } from "@/components/HardwareShowcase";
 import { Footer } from "@/components/Footer";
 import { PRODUCTS_DATA, getProductBySlug } from "@/data/site";
+import { PRODUCT_DETAIL_PAGE_CONTENT } from "@/content/productDetailPage";
 
 export function generateStaticParams() {
   return PRODUCTS_DATA.map((product) => ({
@@ -112,11 +113,10 @@ async function ProductDetailContent({
 
             <div className="mt-8">
               <Link
-                href="/products"
+                href={PRODUCT_DETAIL_PAGE_CONTENT.products}
                 className="inline-flex h-11 items-center justify-center rounded-[4px] border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
               >
-                ← Back to Products
-              </Link>
+                {PRODUCT_DETAIL_PAGE_CONTENT.backToProducts}</Link>
             </div>
           </div>
         </div>
@@ -127,8 +127,7 @@ async function ProductDetailContent({
             {product.capabilitiesHeading && (
               <div className="mb-10 max-w-2xl">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                  Key Features
-                </p>
+                  {PRODUCT_DETAIL_PAGE_CONTENT.keyFeatures}</p>
                 <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-3xl">
                   {product.capabilitiesHeading}
                 </h2>

@@ -6,6 +6,7 @@ import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 import { PRODUCTS_DATA } from "@/data/site";
 import { SERVICES_DATA } from "@/data/services";
+import { FOOTER_CONTENT, FOOTER_LABELS } from "@/content/footer";
 
 export function Footer() {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -17,15 +18,14 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             {/* Brand column */}
             <div>
-              <Link href="/" aria-label="Telemko home" className="inline-block">
+              <Link href="/" aria-label={FOOTER_LABELS.brandHomeAriaLabel} className="inline-block">
                 <TelemkoLogo variant="light" />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
-                We offer a complete transport management solution—European GPS
-                hardware, TelemkoTrack software, and lifetime support.
+                {FOOTER_CONTENT.description}
               </p>
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#ff7a7f]">
-                99.8% Hardware · 99.9% Uptime
+                {FOOTER_CONTENT.tagline}
               </p>
             </div>
 
@@ -36,7 +36,7 @@ export function Footer() {
                   href="/products"
                   className="transition-colors hover:text-[#ff7a7f]"
                 >
-                  Products
+                  {FOOTER_CONTENT.productsHeading}
                 </Link>
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/70">
@@ -60,7 +60,7 @@ export function Footer() {
                   href="/services"
                   className="transition-colors hover:text-[#ff7a7f]"
                 >
-                  Services
+                  {FOOTER_CONTENT.servicesHeading}
                 </Link>
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/70">
@@ -80,7 +80,7 @@ export function Footer() {
             {/* Company column */}
             <div>
               <h3 className="text-base font-bold tracking-tight text-white">
-                Company
+                {FOOTER_CONTENT.companyHeading}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/70">
                 <li>
@@ -88,7 +88,7 @@ export function Footer() {
                     href="/about"
                     className="transition-colors hover:text-[#ff7a7f]"
                   >
-                    About us
+                    {FOOTER_CONTENT.aboutUsLabel}
                   </Link>
                 </li>
                 <li>
@@ -97,7 +97,7 @@ export function Footer() {
                     onClick={() => setLoginOpen(true)}
                     className="cursor-pointer transition-colors hover:text-[#ff7a7f]"
                   >
-                    Log in
+                    {FOOTER_CONTENT.loginLabel}
                   </button>
                 </li>
                 <li>
@@ -105,7 +105,7 @@ export function Footer() {
                     href="/contact#contact"
                     className="transition-colors hover:text-[#ff7a7f]"
                   >
-                    Contact
+                    {FOOTER_CONTENT.contactLabel}
                   </Link>
                 </li>
               </ul>
@@ -113,25 +113,25 @@ export function Footer() {
           </div>
 
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-            <p>© 2026 Telemko — Monitoring Assets. All Rights Reserved.</p>
+            <p>{FOOTER_CONTENT.copyright}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link
                 href="/privacy-policy"
                 className="transition-colors hover:text-[#ff7a7f]"
               >
-                Privacy Policy
+                {FOOTER_CONTENT.privacyLabel}
               </Link>
               <Link
                 href="/terms-of-service"
                 className="transition-colors hover:text-[#ff7a7f]"
               >
-                Terms of Service
+                {FOOTER_CONTENT.termsLabel}
               </Link>
               <Link
                 href="/cookie-policy"
                 className="transition-colors hover:text-[#ff7a7f]"
               >
-                Cookie Policy
+                {FOOTER_CONTENT.cookieLabel}
               </Link>
             </div>
           </div>

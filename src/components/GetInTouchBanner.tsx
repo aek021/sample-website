@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  GET_IN_TOUCH_BANNER_CONTENT,
+  GET_IN_TOUCH_BANNER_DEFAULTS,
+} from "@/content/getInTouchBanner";
 
 interface GetInTouchBannerProps {
   eyebrow?: string;
@@ -10,19 +14,19 @@ interface GetInTouchBannerProps {
 }
 
 export function GetInTouchBanner({
-  eyebrow = "Get in Touch",
-  title = "Have questions about your fleet or tracking needs?",
-  description = "Reach out to our specialists for European GPS hardware details, tailored software setup, installation scheduling, or 24/7 support.",
-  buttonLabel = "Get in Touch",
-  buttonHref = "/contact#contact",
+  eyebrow = GET_IN_TOUCH_BANNER_DEFAULTS.eyebrow,
+  title = GET_IN_TOUCH_BANNER_DEFAULTS.title,
+  description = GET_IN_TOUCH_BANNER_DEFAULTS.description,
+  buttonLabel = GET_IN_TOUCH_BANNER_DEFAULTS.buttonLabel,
+  buttonHref = GET_IN_TOUCH_BANNER_DEFAULTS.buttonHref,
 }: GetInTouchBannerProps) {
   return (
     <section
-      aria-label="Get in touch"
+      aria-label={GET_IN_TOUCH_BANNER_CONTENT.getInTouch}
       className="relative isolate overflow-hidden border-t border-white/10 bg-navy py-16 text-white lg:py-20"
     >
       <Image
-        src="/images/images.jpg"
+        src={GET_IN_TOUCH_BANNER_CONTENT.imagesImagesJpg}
         alt=""
         fill
         sizes="100vw"
@@ -48,17 +52,17 @@ export function GetInTouchBanner({
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
             <a
-              href="mailto:info@telemko.com"
+              href={GET_IN_TOUCH_BANNER_CONTENT.mailtoInfoTelemkoCom}
               className="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-[#ff7a7f]">
                 <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span>info@telemko.com</span>
+              <span>{GET_IN_TOUCH_BANNER_CONTENT.infoTelemkoCom}</span>
             </a>
             <a
-              href="tel:+9779876543210"
+              href={GET_IN_TOUCH_BANNER_CONTENT.tel9779876543210}
               className="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-[#ff7a7f]">
@@ -69,7 +73,7 @@ export function GetInTouchBanner({
                   strokeLinejoin="round"
                 />
               </svg>
-              <span>+977 9876543210</span>
+              <span>{GET_IN_TOUCH_BANNER_CONTENT.v9779876543210}</span>
             </a>
           </div>
         </div>

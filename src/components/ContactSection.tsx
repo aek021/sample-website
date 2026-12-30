@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
+import { CONTACT_CONTENT, CONTACT_IMAGES } from "@/content/contact";
+
 export function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,12 +20,12 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
+      id={CONTACT_CONTENT.id}
       className="relative isolate overflow-hidden border-t border-border bg-navy py-20 text-white lg:py-24 scroll-mt-[86px]"
     >
       {/* Subtle dark automotive parts texture behind the midnight navy contact section */}
       <Image
-        src="/images/images.jpg"
+        src={CONTACT_IMAGES.backgroundImage}
         alt=""
         fill
         sizes="100vw"
@@ -38,29 +40,28 @@ export function ContactSection() {
       <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-10">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ff7a7f]">
-            Contact
+            {CONTACT_CONTENT.eyebrow}
           </p>
           <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-            Get full specifications &amp; pricing for your fleet.
+            {CONTACT_CONTENT.heading}
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75">
-            Speak directly with a Telemko specialist about European GPS trackers,
-            installation wiring kits, and real-time asset monitoring deployments.
+            {CONTACT_CONTENT.description}
           </p>
 
           <dl className="mt-8 space-y-4 border-t border-white/12 pt-6 text-sm">
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
-                Sales &amp; Support
+                {CONTACT_CONTENT.salesLabel}
               </dt>
-              <dd className="mt-0.5 font-medium text-white">info@telemko.com</dd>
+              <dd className="mt-0.5 font-medium text-white">{CONTACT_CONTENT.email}</dd>
             </div>
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
-                Hardware Standard
+                {CONTACT_CONTENT.standardLabel}
               </dt>
               <dd className="mt-0.5 font-medium text-white">
-                Made in Europe · GPS / GLONASS / GSM
+                {CONTACT_CONTENT.standardValue}
               </dd>
             </div>
           </dl>
@@ -81,12 +82,14 @@ export function ContactSection() {
                 </svg>
               </div>
               <h3 className="mt-4 text-xl font-bold text-foreground">
-                Thank you, {name}.
+                {CONTACT_CONTENT.thankYou}, {name}.
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-                We received your message and will follow up at{" "}
-                <span className="font-medium text-foreground">{email}</span> or{" "}
-                <span className="font-medium text-foreground">{phone}</span> shortly.
+                {CONTACT_CONTENT.thankYouBodyBefore}{" "}
+                <span className="font-medium text-foreground">{email}</span>{" "}
+                {CONTACT_CONTENT.thankYouBodyJoin}{" "}
+                <span className="font-medium text-foreground">{phone}</span>{" "}
+                {CONTACT_CONTENT.thankYouBodyAfter}
               </p>
               <button
                 type="button"
@@ -99,14 +102,14 @@ export function ContactSection() {
                 }}
                 className="mt-6 inline-flex h-10 items-center justify-center rounded-[4px] border border-border-strong px-5 text-sm font-semibold text-foreground hover:bg-surface"
               >
-                Send another inquiry
+                {CONTACT_CONTENT.sendAnother}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-foreground">
-                  Name
+                  {CONTACT_CONTENT.form.nameLabel}
                 </label>
                 <input
                   id="contact-name"
@@ -115,7 +118,7 @@ export function ContactSection() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Carter"
+                  placeholder={CONTACT_CONTENT.form.namePlaceholder}
                   className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                 />
               </div>
@@ -123,7 +126,7 @@ export function ContactSection() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold text-foreground">
-                    Email
+                    {CONTACT_CONTENT.form.emailLabel}
                   </label>
                   <input
                     id="contact-email"
@@ -132,13 +135,13 @@ export function ContactSection() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
+                    placeholder={CONTACT_CONTENT.form.emailPlaceholder}
                     className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                   />
                 </div>
                 <div>
                   <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold text-foreground">
-                    Phone Number
+                    {CONTACT_CONTENT.form.phoneLabel}
                   </label>
                   <input
                     id="contact-phone"
@@ -147,7 +150,7 @@ export function ContactSection() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+977 9876543210"
+                    placeholder={CONTACT_CONTENT.form.phonePlaceholder}
                     className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                   />
                 </div>
@@ -155,7 +158,7 @@ export function ContactSection() {
 
               <div>
                 <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-foreground">
-                  Message
+                  {CONTACT_CONTENT.form.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -163,7 +166,7 @@ export function ContactSection() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Write your message..."
+                  placeholder={CONTACT_CONTENT.form.messagePlaceholder}
                   className="w-full resize-none rounded-[4px] border border-border-strong bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
                 />
               </div>
@@ -172,7 +175,7 @@ export function ContactSection() {
                 type="submit"
                 className="inline-flex h-12 w-full items-center justify-center rounded-[4px] bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                Send inquiry
+                {CONTACT_CONTENT.form.submitLabel}
               </button>
             </form>
           )}

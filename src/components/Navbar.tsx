@@ -6,29 +6,7 @@ import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 
-interface DropdownItem {
-  label: string;
-  description: string;
-  href: string;
-}
-
-const PRODUCTS_MENU: DropdownItem[] = [
-  {
-    label: "Hardware",
-    description: "99.8% Product quality, Made in EU",
-    href: "/products/hardware",
-  },
-  {
-    label: "Software",
-    description: "Proactive and Customer adjustable",
-    href: "/products/software",
-  },
-  {
-    label: "Accessories",
-    description: "Analytics and compression from basic to advance",
-    href: "/products/accessories",
-  },
-];
+import { NAV_CONTENT, NAV_LABELS, PRODUCTS_MENU } from "@/content/navbar";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -65,7 +43,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={handleHomeClick}
-            aria-label="Telemko home"
+            aria-label={NAV_LABELS.brandHomeAriaLabel}
             className="shrink-0"
           >
             <TelemkoLogo variant="dark" />
@@ -74,14 +52,14 @@ export function Navbar() {
           {/* Desktop Navigation — elongated evenly across the full navbar width */}
           <nav
             className="hidden items-center lg:mx-8 lg:flex lg:flex-1 lg:justify-evenly xl:mx-12"
-            aria-label="Primary"
+            aria-label={NAV_LABELS.primaryNavAriaLabel}
           >
             <Link href="/" onClick={handleHomeClick} className={linkClass("/")}>
-              Home
+              {NAV_CONTENT.home}
             </Link>
 
             <Link href="/services" className={linkClass("/services")}>
-              Services
+              {NAV_CONTENT.services}
             </Link>
 
             {/* Products dropdown */}
@@ -100,7 +78,7 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-                <span>Products</span>
+                <span>{NAV_CONTENT.products}</span>
                 <svg
                   className={`h-3.5 w-3.5 text-brand transition-transform ${
                     productsOpen ? "rotate-180" : ""
@@ -142,7 +120,7 @@ export function Navbar() {
                       onClick={() => setProductsOpen(false)}
                       className="flex items-center justify-between rounded px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                     >
-                      <span>View all products</span>
+                      <span>{NAV_CONTENT.viewAllProducts}</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -151,7 +129,7 @@ export function Navbar() {
             </div>
 
             <Link href="/about" className={linkClass("/about")}>
-              About us
+              {NAV_CONTENT.aboutUs}
             </Link>
 
             <button
@@ -159,8 +137,8 @@ export function Navbar() {
               onClick={() => setLoginOpen(true)}
               className="cursor-pointer whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
             >
-              Login
-            </button>
+                {NAV_CONTENT.login}
+              </button>
           </nav>
 
           {/* Right primary CTA matching deskgoo.com proportions */}
@@ -173,7 +151,7 @@ export function Navbar() {
                   : ""
               }`}
             >
-              Contact
+              {NAV_CONTENT.contact}
             </Link>
           </div>
 
@@ -181,7 +159,7 @@ export function Navbar() {
           <button
             type="button"
             className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded border border-border text-foreground lg:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? NAV_LABELS.closeMenuAriaLabel : NAV_LABELS.openMenuAriaLabel}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
@@ -200,7 +178,7 @@ export function Navbar() {
         {/* Mobile drawer */}
         {mobileOpen && (
           <div className="border-t border-border bg-background px-6 py-5 lg:hidden">
-            <nav className="flex flex-col gap-2" aria-label="Mobile">
+            <nav className="flex flex-col gap-2" aria-label={NAV_LABELS.mobileNavAriaLabel}>
               <Link
                 href="/"
                 onClick={handleHomeClick}
@@ -210,8 +188,8 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-                Home
-              </Link>
+              {NAV_CONTENT.home}
+            </Link>
               <Link
                 href="/services"
                 onClick={() => setMobileOpen(false)}
@@ -221,8 +199,8 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-                Services
-              </Link>
+              {NAV_CONTENT.services}
+            </Link>
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}
@@ -232,7 +210,7 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-                Products
+                {NAV_CONTENT.products}
               </Link>
               <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
                 {PRODUCTS_MENU.map((item) => (
@@ -259,8 +237,8 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-                About us
-              </Link>
+              {NAV_CONTENT.aboutUs}
+            </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -269,15 +247,15 @@ export function Navbar() {
                 }}
                 className="py-1.5 text-left text-[15px] font-semibold text-foreground"
               >
-                Login
+                {NAV_CONTENT.login}
               </button>
               <Link
                 href="/contact#contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-[5px] bg-brand text-sm font-semibold text-white"
               >
-                Contact
-              </Link>
+              {NAV_CONTENT.contact}
+            </Link>
             </nav>
           </div>
         )}

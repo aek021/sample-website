@@ -8,6 +8,7 @@ import {
   HARDWARE_DEVICES,
   type HardwareBrand,
 } from "@/data/hardware";
+import { HARDWARE_SHOWCASE_CONTENT } from "@/content/hardwareShowcase";
 
 type BrandFilter = "All" | HardwareBrand;
 
@@ -26,21 +27,17 @@ export function HardwareShowcase() {
         <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              European GPS Trackers
-            </p>
+              {HARDWARE_SHOWCASE_CONTENT.europeanGPSTrackers}</p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
-              Hardware Devices
-            </h2>
+              {HARDWARE_SHOWCASE_CONTENT.hardwareDevices}</h2>
             <p className="mt-2 text-[15px] text-muted">
-              Select any device card to open its dedicated specifications and
-              feature page.
-            </p>
+              {HARDWARE_SHOWCASE_CONTENT.selectAnyDeviceCardTo}</p>
           </div>
 
           <div
             className="flex flex-wrap items-center gap-2.5"
             role="tablist"
-            aria-label="Filter hardware by manufacturer"
+            aria-label={HARDWARE_SHOWCASE_CONTENT.filterHardwareByManufacturer}
           >
             {HARDWARE_BRANDS.map((item) => {
               const isActive = brand === item;
@@ -118,7 +115,7 @@ export function HardwareShowcase() {
 
                   <div className="mt-6 flex items-center justify-between pt-1">
                     <span className="inline-flex items-center gap-2.5 text-[14.5px] font-semibold text-foreground transition-colors group-hover:text-brand">
-                      <span>Know more</span>
+                      <span>{HARDWARE_SHOWCASE_CONTENT.knowMore}</span>
                       <span className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] bg-brand text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-brand-hover">
                         <svg
                           width="12"
