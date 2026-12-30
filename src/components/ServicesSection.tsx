@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { SERVICES_DATA } from "@/data/services";
-import { DetailModal } from "./DetailModal";
 
 const SERVICE_ICONS = [
   (
@@ -56,162 +56,149 @@ const SERVICE_ICONS = [
 
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [modalIndex, setModalIndex] = useState<number | null>(null);
 
   return (
-    <>
-      <section id="services" className="bg-background py-20 lg:py-24 scroll-mt-20">
-        <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-          <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                Services
-              </p>
-              <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl">
-                Built for fleets that demand reliability.
-              </h2>
-            </div>
+    <section id="services" className="bg-background py-20 lg:py-24 scroll-mt-20">
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
+        <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+              Services
+            </p>
+            <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl">
+              Built for fleets that demand reliability.
+            </h2>
           </div>
-
-          {/* 4-column interactive editorial cards matching the reference image */}
-          <div
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-            onMouseLeave={() => setActiveIndex(null)}
+          <Link
+            href="/services"
+            className="text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
           >
-            {SERVICES_DATA.map((service, idx) => {
-              const isActive = activeIndex === idx;
+            View all services →
+          </Link>
+        </div>
 
-              return (
-                <article
-                  key={service.id}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onMouseLeave={() => setActiveIndex(null)}
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === idx ? null : idx))
+        {/* 4-column cards with smooth bottom-to-top animated reveal */}
+        <div
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          onMouseLeave={() => setActiveIndex(null)}
+        >
+          {SERVICES_DATA.map((service, idx) => {
+            const isActive = activeIndex === idx;
+
+            return (
+              <article
+                key={service.id}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseLeave={() => setActiveIndex(null)}
+                onClick={() =>
+                  setActiveIndex((prev) => (prev === idx ? null : idx))
+                }
+                onFocus={() => setActiveIndex(idx)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setActiveIndex(null);
                   }
-                  onFocus={() => setActiveIndex(idx)}
-                  onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget)) {
-                      setActiveIndex(null);
-                    }
-                  }}
-                  tabIndex={0}
-                  className={`group relative flex min-h-[430px] cursor-pointer flex-col justify-between overflow-hidden outline-none transition-all duration-300 lg:min-h-[470px] ${
-                    isActive
-                      ? "rounded-[10px] bg-[#06132b] px-7 py-8 text-white shadow-[0_24px_55px_-22px_rgba(6,19,43,0.5)]"
-                      : "bg-background py-8 pr-3 pl-6 text-foreground"
+                }}
+                tabIndex={0}
+                className="group relative flex min-h-[440px] cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] border border-border bg-white outline-none transition-shadow duration-300 hover:shadow-[0_24px_55px_-22px_rgba(31,36,44,0.38)] lg:min-h-[470px]"
+              >
+                {/* Resting vertical grey bar */}
+                <span
+                  className={`absolute top-0 bottom-0 left-0 z-10 w-[4px] bg-border-strong transition-opacity duration-300 ${
+                    isActive ? "opacity-0" : "opacity-100"
                   }`}
-                >
-                  {/* Thick vertical gray left bar on inactive cards */}
-                  {!isActive && (
-                    <span
-                      className="absolute top-0 bottom-0 left-0 w-[4px] bg-[#858c97]"
-                      aria-hidden="true"
-                    />
-                  )}
+                  aria-hidden="true"
+                />
 
-                  {/* Subtle dark-tinted background photo when active */}
-                  {isActive && (
-                    <>
-                      <Image
-                        src={service.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        aria-hidden="true"
-                        className={`pointer-events-none object-cover object-center opacity-25 ${
-                          service.useEnhancedFilter ? "hardware-photo" : ""
-                        }`}
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#071636]/90 via-[#041028]/82 to-[#030b1c]/95"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-
-                  {/* Top content: icon + title + description (visible when active) */}
-                  <div className="relative z-10">
-                    <div
-                      className={`transition-colors duration-300 ${
-                        isActive ? "text-white" : "text-[#0b1930]"
-                      }`}
-                    >
-                      {SERVICE_ICONS[idx]}
-                    </div>
-
-                    <h3
-                      className={`mt-7 text-[25px] font-bold leading-[1.2] tracking-[-0.02em] transition-colors duration-300 ${
-                        isActive ? "text-white" : "text-[#0b1930]"
-                      }`}
-                    >
+                {/* Base resting content */}
+                <div className="flex h-full flex-1 flex-col justify-between px-6 py-8 pr-5">
+                  <div>
+                    <div className="text-foreground">{SERVICE_ICONS[idx]}</div>
+                    <h3 className="mt-7 text-[25px] font-bold leading-[1.2] tracking-[-0.02em] text-foreground">
                       {service.title}
                     </h3>
-
-                    {isActive && (
-                      <p className="mt-6 text-[15px] leading-[1.6] text-white/85">
-                        {service.description}
-                      </p>
-                    )}
                   </div>
 
-                  {/* Bottom slot: thumbnail photo (inactive) OR Know more CTA (active) */}
-                  <div className="relative z-10 mt-8">
-                    {isActive ? (
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setModalIndex(idx);
-                        }}
-                        className="inline-flex cursor-pointer items-center gap-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
-                      >
-                        <span>Know more</span>
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] bg-white text-brand transition-transform group-hover:translate-x-0.5">
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </button>
-                    ) : (
-                      <div className="relative h-[126px] w-full overflow-hidden rounded-[8px] bg-[#141c28]">
-                        <Image
-                          src={service.image}
-                          alt={service.imageAlt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          className={`object-cover object-center transition-transform duration-500 group-hover:scale-105 ${
-                            service.useEnhancedFilter ? "hardware-photo-card" : ""
-                          }`}
-                        />
-                      </div>
-                    )}
+                  <div className="relative mt-8 h-[136px] w-full overflow-hidden rounded-[8px] bg-surface">
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-center"
+                    />
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+
+                {/* Bottom-to-top animated reveal panel */}
+                <div
+                  className={`absolute inset-0 z-20 flex flex-col justify-between overflow-hidden rounded-[10px] bg-navy px-7 py-8 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive ? "translate-y-0" : "pointer-events-none translate-y-full"
+                  }`}
+                >
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    aria-hidden="true"
+                    className="pointer-events-none object-cover object-center opacity-22"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181c22]/96 via-[#20252d]/88 to-[#2e1a1c]/88"
+                    aria-hidden="true"
+                  />
+
+                  <div
+                    className={`relative z-10 transition-all duration-500 delay-75 ${
+                      isActive ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                    }`}
+                  >
+                    <div className="text-white">{SERVICE_ICONS[idx]}</div>
+                    <h3 className="mt-7 text-[25px] font-bold leading-[1.2] tracking-[-0.02em] text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-5 text-[15px] leading-[1.6] text-white/85">
+                      {service.description}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`relative z-10 mt-8 transition-all duration-500 delay-100 ${
+                      isActive ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+                    }`}
+                  >
+                    <Link
+                      href={`/services/${service.id}`}
+                      onClick={(event) => event.stopPropagation()}
+                      className="inline-flex items-center gap-3 text-[15px] font-semibold text-white transition-colors hover:text-[#ff7a7f]"
+                    >
+                      <span>Know more</span>
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] bg-brand text-white transition-colors hover:bg-brand-hover">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </section>
-
-      <DetailModal
-        items={SERVICES_DATA}
-        activeIndex={modalIndex}
-        onClose={() => setModalIndex(null)}
-        onSelectIndex={(index) => setModalIndex(index)}
-      />
-    </>
+      </div>
+    </section>
   );
 }

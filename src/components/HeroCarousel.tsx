@@ -1,94 +1,37 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-
-interface HeroSlide {
-  headline: string;
-  subline: string;
-  ctaLabel: string;
-  ctaHref: string;
-  image: string;
-  imageAlt: string;
-  useEnhancedFilter?: boolean;
-}
-
-const SLIDES: HeroSlide[] = [
-  {
-    headline: "Best Quality GPS Trackers",
-    subline:
-      "Made in Europe.",
-    ctaLabel: "Contact Us",
-    ctaHref: "/contact#contact",
-    image: "/images/images.jpg",
-    imageAlt: "Commercial vehicles inside a modern multi-bay automotive service center",
-  },
-  {
-    headline: "Fuel Monitoring And Control",
-    subline:
-      "Monitor FUel tank, Save from Fuel Theft and Maximize Profit.",
-    ctaLabel: "Contact Us",
-    ctaHref: "/contact#contact",
-    image: "/images/mobil.jpg",
-    imageAlt: "Pouring automotive fluid representing fuel monitoring and control",
-  },
-  {
-    headline: "GPS Tracking Platform",
-    subline:
-      "Optimise Costs, increase effeciency and save time.",
-    ctaLabel: "Contact Us",
-    ctaHref: "/contact#contact",
-    image: "/images/digitalized.jpg",
-    imageAlt: "Technician connecting laptop diagnostics to a modern vehicle",
-  },
-];
 
 export function HeroCarousel() {
-  const [index, setIndex] = useState(0);
-  const current = SLIDES[index];
-
-  const handlePrev = () => {
-    setIndex((prev) => (prev === 0 ? SLIDES.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setIndex((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
-  };
-
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[540px] w-full items-center overflow-hidden bg-[#0a1322] sm:min-h-[600px] lg:min-h-[640px]"
+      className="relative isolate flex min-h-[540px] w-full items-center overflow-hidden bg-[#1a1f26] sm:min-h-[600px] lg:min-h-[640px]"
     >
-      {/* Background image */}
+      {/* Crisp full-bleed background photo */}
       <Image
-        key={current.image}
-        src={current.image}
-        alt={current.imageAlt}
+        src="/images/images.jpg"
+        alt="Commercial fleet vehicles inside a modern automotive service center"
         fill
         priority
         sizes="100vw"
-        className={`object-cover object-center transition-opacity duration-500 ${
-          current.useEnhancedFilter ? "hardware-photo" : "brightness-[0.68] contrast-[1.08]"
-        }`}
+        className="object-cover object-center brightness-[0.65] contrast-[1.06]"
       />
 
-      {/* Atmospheric left-to-right dark gradient overlay inspired by reference 1 */}
+      {/* Charcoal-to-subtle-red gradient overlay */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071120]/94 via-[#0a1527]/74 to-[#0a1527]/32"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#181c22]/94 via-[#20252d]/76 to-[#20252d]/32"
         aria-hidden="true"
       />
 
-      {/* Subtle warm/blue depth accents echoing reference 1 bokeh */}
+      {/* Subtle Telemko red depth glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_24%,rgba(0,82,236,0.22),transparent_32%),radial-gradient(circle_at_84%_58%,rgba(227,27,35,0.12),transparent_26%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_28%,rgba(227,27,35,0.22),transparent_36%),radial-gradient(circle_at_84%_65%,rgba(255,82,88,0.12),transparent_30%)]"
         aria-hidden="true"
       />
 
-      {/* Signature architectural grid with square intersection nodes from reference 1 */}
+      {/* Architectural grid overlay */}
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
         aria-hidden="true"
       >
         <defs>
@@ -101,7 +44,7 @@ export function HeroCarousel() {
             <path
               d="M 180 0 L 0 0 0 148"
               fill="none"
-              stroke="rgba(255,255,255,0.22)"
+              stroke="rgba(255,255,255,0.2)"
               strokeWidth="1"
             />
             <rect
@@ -109,84 +52,38 @@ export function HeroCarousel() {
               y="-2.5"
               width="5"
               height="5"
-              fill="rgba(255,255,255,0.55)"
+              fill="rgba(255,255,255,0.5)"
             />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#hero-arch-grid)" />
       </svg>
 
-      {/* Left-aligned hero copy matching reference 1 proportions & typography */}
+      {/* Fixed headline & description */}
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 py-20 lg:px-10">
-        <div className="max-w-[700px]">
-          <h1 className="text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-5xl lg:text-[56px]">
-            {current.headline}
+        <div className="max-w-[740px]">
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl lg:text-[60px]">
+            Welcome to Telemko!
           </h1>
 
-          <p className="mt-6 max-w-[600px] text-base leading-[1.65] text-white/85 sm:text-[18px]">
-            {current.subline}
+          <p className="mt-6 max-w-[620px] text-lg leading-[1.6] text-white/88 sm:text-[22px]">
+            We offer a complete transport management solution.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href={current.ctaHref}
-              className="inline-flex h-12 items-center justify-center rounded-[4px] bg-brand px-7 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
+              href="/contact#contact"
+              className="inline-flex h-12 items-center justify-center rounded-[4px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
             >
-              {current.ctaLabel}
+              Contact Us
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex h-12 items-center justify-center rounded-[4px] border border-white/35 bg-white/10 px-8 text-[15px] font-semibold text-white backdrop-blur-xs transition-colors hover:border-brand-hover hover:bg-brand-hover/20"
+            >
+              Explore Products
             </Link>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom bar: slide indicators on left + white square arrows on right */}
-      <div className="absolute right-0 bottom-7 left-0 z-10 mx-auto flex max-w-[1360px] items-center justify-between px-6 lg:px-10">
-        <div className="flex items-center gap-2" aria-label="Slide indicators">
-          {SLIDES.map((slide, idx) => (
-            <button
-              key={slide.headline}
-              type="button"
-              onClick={() => setIndex(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all ${
-                idx === index ? "w-8 bg-brand" : "w-3 bg-white/35 hover:bg-white/60"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous slide"
-            className="flex h-11 w-11 items-center justify-center rounded-[3px] bg-white text-foreground shadow-sm transition-colors hover:bg-brand hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M10 3.5L5.5 8l4.5 4.5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next slide"
-            className="flex h-11 w-11 items-center justify-center rounded-[3px] bg-white text-foreground shadow-sm transition-colors hover:bg-brand hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M6 3.5L10.5 8 6 12.5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

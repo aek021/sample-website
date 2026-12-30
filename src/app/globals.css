@@ -2,16 +2,16 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f5f7fb;
-  --navy: #06132b;
-  --navy-soft: #0d2044;
-  --foreground: #0f172a;
-  --muted: #526075;
-  --border: #e5e9f0;
-  --border-strong: #cbd3df;
-  --brand: #0052ec;
-  --brand-hover: #0041c2;
-  --brand-soft: #eaf1ff;
+  --surface: #f3f4f6;
+  --navy: #1f242c;
+  --navy-soft: #2c333d;
+  --foreground: #181b20;
+  --muted: #5b616b;
+  --border: #e0e3e7;
+  --border-strong: #c5cbd3;
+  --brand: #e31b23;
+  --brand-hover: #ff5258;
+  --brand-soft: #fdecee;
   --telemko-red: #e31b23;
 }
 

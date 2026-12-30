@@ -45,7 +45,7 @@ export function EditorialCard({
   );
 
   const arrowIcon = (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] bg-brand text-white transition-transform group-hover:translate-x-0.5">
+    <span className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] bg-brand text-white transition-all group-hover:translate-x-0.5 group-hover:bg-brand-hover">
       <svg
         width="12"
         height="12"
@@ -92,10 +92,10 @@ export function EditorialCard({
       )}
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="text-[21px] font-bold leading-snug tracking-[-0.015em] text-[#0b1930]">
+        <h3 className="text-[21px] font-bold leading-snug tracking-[-0.015em] text-foreground">
           {title}
         </h3>
-        <p className="mt-3 flex-1 text-[14.5px] leading-[1.6] text-[#5c6878]">
+        <p className="mt-3 flex-1 text-[14.5px] leading-[1.6] text-muted">
           {description}
         </p>
 
@@ -104,7 +104,7 @@ export function EditorialCard({
             <button
               type="button"
               onClick={onKnowMore}
-              className="inline-flex cursor-pointer items-center gap-2.5 text-[14.5px] font-semibold text-[#0b1930] transition-colors hover:text-brand"
+              className="inline-flex cursor-pointer items-center gap-2.5 text-[14.5px] font-semibold text-foreground transition-colors hover:text-brand-hover"
             >
               <span>{ctaLabel}</span>
               {arrowIcon}
@@ -112,7 +112,7 @@ export function EditorialCard({
           ) : (
             <Link
               href={href}
-              className="inline-flex items-center gap-2.5 text-[14.5px] font-semibold text-[#0b1930] transition-colors hover:text-brand"
+              className="inline-flex items-center gap-2.5 text-[14.5px] font-semibold text-foreground transition-colors hover:text-brand-hover"
             >
               <span>{ctaLabel}</span>
               {arrowIcon}

@@ -124,7 +124,7 @@ export function DetailModal({
 
             <div className="p-6 sm:p-7">
               {item.eyebrow && (
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6aa3ff]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff7a7f]">
                   {item.eyebrow}
                 </p>
               )}

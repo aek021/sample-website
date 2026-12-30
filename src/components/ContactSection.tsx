@@ -31,13 +31,13 @@ export function ContactSection() {
         className="pointer-events-none object-cover object-center opacity-[0.14] mix-blend-luminosity"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy/92 via-navy/88 to-[#0b2350]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b2027]/94 via-[#232933]/90 to-[#331a1c]/88"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-10">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#6aa3ff]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ff7a7f]">
             Contact
           </p>
           <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">

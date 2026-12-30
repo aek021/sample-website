@@ -150,10 +150,6 @@ export function Navbar() {
               )}
             </div>
 
-            <Link href="/case-studies" className={linkClass("/case-studies")}>
-              Case Studies
-            </Link>
-
             <Link href="/about" className={linkClass("/about")}>
               About us
             </Link>
@@ -254,17 +250,6 @@ export function Navbar() {
                   </Link>
                 ))}
               </div>
-              <Link
-                href="/case-studies"
-                onClick={() => setMobileOpen(false)}
-                className={`w-fit py-1.5 text-[15px] font-semibold ${
-                  isActive("/case-studies")
-                    ? "border-b-2 border-brand text-brand"
-                    : "text-foreground"
-                }`}
-              >
-                Case Studies
-              </Link>
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}

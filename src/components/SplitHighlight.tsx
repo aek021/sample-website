@@ -17,7 +17,7 @@ export function SplitHighlight() {
           className="object-cover object-top brightness-[0.94] contrast-[1.03]"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06132b]/82 via-[#06132b]/18 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f242c]/82 via-[#1f242c]/18 to-transparent"
           aria-hidden="true"
         />
         <div className="absolute right-6 bottom-6 left-6 flex flex-wrap items-center justify-between gap-3">
@@ -38,7 +38,7 @@ export function SplitHighlight() {
       {/* Right: Deep midnight navy content block matching bottom-right edge of reference 1 */}
       <div className="flex flex-col justify-center bg-navy px-6 py-16 text-white sm:px-12 lg:px-16 lg:py-20">
         <div className="max-w-lg">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#6aa3ff]">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#ff7a7f]">
             Telemko
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">

@@ -135,9 +135,8 @@ async function ProductDetailContent({
               </div>
             )}
             <ProductCapabilitiesGrid
-              productName={product.headline ?? product.name}
+              productSlug={product.slug}
               capabilities={product.capabilities}
-              specs={product.techSpecs}
             />
           </div>
         )}

@@ -106,8 +106,8 @@ const STRENGTHS: StrengthSlide[] = [
       { label: "Outcome", value: "Lower operating costs" },
       { label: "Visibility", value: "Complete fleet control" },
     ],
-    ctaLabel: "View case studies",
-    ctaHref: "/case-studies",
+    ctaLabel: "Explore services",
+    ctaHref: "/services",
   },
   {
     id: "lifetime-support",
@@ -194,7 +194,7 @@ export function WhyChooseUsSection() {
     <>
       <section
         id="why-choose-us"
-        className="relative isolate w-full overflow-hidden bg-[#06132b] text-white scroll-mt-20"
+        className="relative isolate w-full overflow-hidden bg-[#1b2027] text-white scroll-mt-20"
       >
         {/* Dynamic full-bleed background photo echoing the reference showcase */}
         <Image
@@ -211,7 +211,7 @@ export function WhyChooseUsSection() {
           }`}
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06132b]/75 via-[#06132b]/50 to-[#06132b]/88"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1b2027]/78 via-[#1f242c]/52 to-[#181c22]/90"
           aria-hidden="true"
         />
 
@@ -275,13 +275,13 @@ export function WhyChooseUsSection() {
                 aria-pressed={isActive}
                 className={`group flex h-full cursor-pointer flex-col justify-end px-10 pb-10 pt-44 outline-none transition-colors duration-300 xl:px-12 ${
                   !isLast ? "border-r border-white/35" : ""
-                } ${isActive ? "bg-[#06132b]/35" : "hover:bg-white/[0.04]"}`}
+                } ${isActive ? "bg-[#1b2027]/42" : "hover:bg-white/[0.04]"}`}
               >
                 {isActive ? (
                   <div className="transition-all duration-300">
-                    <div className="h-[2px] w-full bg-white/90" aria-hidden="true" />
+                    <div className="h-[2px] w-full bg-brand" aria-hidden="true" />
                     {item.metric && (
-                      <span className="mt-4 inline-block font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#6aa3ff]">
+                      <span className="mt-4 inline-block font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ff7a7f]">
                         {item.metric} Verified Standard
                       </span>
                     )}
@@ -329,13 +329,13 @@ export function WhyChooseUsSection() {
                     if (e.key === "Enter" || e.key === " ") setActiveIndex(idx);
                   }}
                   className={`cursor-pointer p-5 transition-colors sm:border-b sm:border-white/20 ${
-                    isActive ? "bg-[#06132b]/65" : "hover:bg-white/5"
+                    isActive ? "bg-[#1b2027]/70" : "hover:bg-white/5"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-lg font-bold text-white">{item.title}</h3>
                     {item.metric && (
-                      <span className="font-mono text-xs font-semibold text-[#6aa3ff]">
+                      <span className="font-mono text-xs font-semibold text-[#ff7a7f]">
                         {item.metric}
                       </span>
                     )}
