@@ -39,6 +39,16 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    setProductsOpen(false);
+    setLoginOpen(false);
+    if (pathname === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const activeUnderline =
     "after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand";
 
@@ -52,7 +62,12 @@ export function Navbar() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
         <div className="mx-auto flex h-[86px] max-w-[1440px] items-center px-6 lg:px-8">
           {/* Brand */}
-          <Link href="/" aria-label="Telemko home" className="shrink-0">
+          <Link
+            href="/"
+            onClick={handleHomeClick}
+            aria-label="Telemko home"
+            className="shrink-0"
+          >
             <TelemkoLogo variant="dark" />
           </Link>
 
@@ -61,7 +76,7 @@ export function Navbar() {
             className="hidden items-center gap-8 lg:ml-14 lg:flex xl:ml-16 xl:gap-10"
             aria-label="Primary"
           >
-            <Link href="/" className={linkClass("/")}>
+            <Link href="/" onClick={handleHomeClick} className={linkClass("/")}>
               Home
             </Link>
 
@@ -192,7 +207,7 @@ export function Navbar() {
             <nav className="flex flex-col gap-2" aria-label="Mobile">
               <Link
                 href="/"
-                onClick={() => setMobileOpen(false)}
+                onClick={handleHomeClick}
                 className={`w-fit py-1.5 text-[15px] font-semibold ${
                   isActive("/")
                     ? "border-b-2 border-brand text-brand"

@@ -92,7 +92,7 @@ const SERVICES: ServiceItem[] = [
 ];
 
 export function ServicesSection() {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
     <section id="services" className="bg-background py-20 lg:py-24 scroll-mt-20">
@@ -109,7 +109,10 @@ export function ServicesSection() {
         </div>
 
         {/* 4-column interactive editorial cards matching the reference image */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          onMouseLeave={() => setActiveIndex(null)}
+        >
           {SERVICES.map((service, idx) => {
             const isActive = activeIndex === idx;
 
@@ -117,8 +120,16 @@ export function ServicesSection() {
               <article
                 key={service.title}
                 onMouseEnter={() => setActiveIndex(idx)}
-                onClick={() => setActiveIndex(idx)}
+                onMouseLeave={() => setActiveIndex(null)}
+                onClick={() =>
+                  setActiveIndex((prev) => (prev === idx ? null : idx))
+                }
                 onFocus={() => setActiveIndex(idx)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setActiveIndex(null);
+                  }
+                }}
                 tabIndex={0}
                 className={`group relative flex min-h-[430px] cursor-pointer flex-col justify-between overflow-hidden outline-none transition-all duration-300 lg:min-h-[470px] ${
                   isActive
