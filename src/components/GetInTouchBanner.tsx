@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GET_IN_TOUCH_BANNER_CONTENT } from "@/content/getInTouchBanner";
+import {
+  GET_IN_TOUCH_BANNER_CONTENT,
+  GET_IN_TOUCH_BANNER_DEFAULTS,
+} from "@/content/getInTouchBanner";
 
 interface GetInTouchBannerProps {
   eyebrow?: string;
@@ -11,11 +14,11 @@ interface GetInTouchBannerProps {
 }
 
 export function GetInTouchBanner({
-  eyebrow = GET_IN_TOUCH_BANNER_CONTENT.getInTouch,
-  title = GET_IN_TOUCH_BANNER_CONTENT.haveQuestionsAboutYourFleetOr,
-  description = GET_IN_TOUCH_BANNER_CONTENT.reachOutToOurSpecialistsForEuropean,
-  buttonLabel = GET_IN_TOUCH_BANNER_CONTENT.getInTouch,
-  buttonHref = GET_IN_TOUCH_BANNER_CONTENT.contactContact,
+  eyebrow = GET_IN_TOUCH_BANNER_DEFAULTS.eyebrow,
+  title = GET_IN_TOUCH_BANNER_DEFAULTS.title,
+  description = GET_IN_TOUCH_BANNER_DEFAULTS.description,
+  buttonLabel = GET_IN_TOUCH_BANNER_DEFAULTS.buttonLabel,
+  buttonHref = GET_IN_TOUCH_BANNER_DEFAULTS.buttonHref,
 }: GetInTouchBannerProps) {
   return (
     <section

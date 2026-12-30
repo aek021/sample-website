@@ -12,3 +12,8 @@ export const LOGIN_MODAL_CONTENT = {
 } as const;
 
 export type LOGIN_MODALContent = typeof LOGIN_MODAL_CONTENT;
+
+export const LOGIN_MODAL_MESSAGES = {
+  demoNotice:
+    "Demo portal preview — please contact your Telemko account manager for live credentials.",
+} as const;

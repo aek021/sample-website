@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LOGIN_MODAL_CONTENT } from "@/content/loginModal";
+import { LOGIN_MODAL_CONTENT, LOGIN_MODAL_MESSAGES } from "@/content/loginModal";
 
 interface LoginModalProps {
   open: boolean;
@@ -18,7 +18,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) return;
-    setMessage(LOGIN_MODAL_CONTENT.demoPortalPreviewPleaseContactYour);
+    setMessage(LOGIN_MODAL_MESSAGES.demoNotice);
   };
 
   return (
