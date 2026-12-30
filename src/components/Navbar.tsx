@@ -124,16 +124,6 @@ export function Navbar() {
                       </span>
                     </Link>
                   ))}
-                  <div className="mt-1 border-t border-border pt-1">
-                    <Link
-                      href="/products"
-                      onClick={() => setProductsOpen(false)}
-                      className="flex items-center justify-between rounded px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
-                    >
-                      <span>{NAV_CONTENT.viewAllProducts}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
                 </div>
               )}
             </div>
