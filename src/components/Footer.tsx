@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
+import { SocialLinks } from "./SocialLinks";
 import { PRODUCTS_DATA } from "@/data/site";
 import { SERVICES_DATA } from "@/data/services";
 import { FOOTER_CONTENT, FOOTER_LABELS } from "@/content/footer";
@@ -27,6 +28,7 @@ export function Footer() {
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#ff7a7f]">
                 {FOOTER_CONTENT.tagline}
               </p>
+              <SocialLinks className="mt-5" />
             </div>
 
             {/* Products column */}
@@ -99,6 +101,14 @@ export function Footer() {
                   >
                     {FOOTER_CONTENT.loginLabel}
                   </button>
+                </li>
+                <li>
+                  <Link
+                    href="/quote#quote"
+                    className="transition-colors hover:text-[#ff7a7f]"
+                  >
+                    {FOOTER_CONTENT.quoteLabel}
+                  </Link>
                 </li>
                 <li>
                   <Link

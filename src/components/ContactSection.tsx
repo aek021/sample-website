@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { CONTACT_CONTENT, CONTACT_IMAGES } from "@/content/contact";
+import { SocialLinks } from "./SocialLinks";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -65,6 +66,8 @@ export function ContactSection() {
               </dd>
             </div>
           </dl>
+
+          <SocialLinks className="mt-6" />
         </div>
 
         <div className="rounded-md bg-background p-7 text-foreground shadow-2xl sm:p-9">

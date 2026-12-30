@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { DETAIL_MODAL_CONTENT } from "@/content/detailModal";
+import { DETAIL_MODAL_CONTENT, DETAIL_MODAL_DEFAULTS } from "@/content/detailModal";
 
 export interface DetailModalItem {
   id: string;
@@ -260,11 +260,11 @@ export function DetailModal({
               )}
 
               <Link
-                href={item.ctaHref ?? DETAIL_MODAL_CONTENT.defaultCtaHref}
+                href={item.ctaHref ?? DETAIL_MODAL_DEFAULTS.defaultCtaHref}
                 onClick={onClose}
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[5px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                <span>{item.ctaLabel ?? DETAIL_MODAL_CONTENT.defaultCtaLabel}</span>
+                <span>{item.ctaLabel ?? DETAIL_MODAL_DEFAULTS.defaultCtaLabel}</span>
                 <svg
                   width="13"
                   height="13"

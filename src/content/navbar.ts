@@ -13,6 +13,7 @@ export const NAV_CONTENT = {
   aboutUs: "About us",
   login: "Login",
   contact: "Contact",
+  allProducts: "All Products",
   viewAllProducts: "View all products",
 };
 

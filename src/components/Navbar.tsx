@@ -98,15 +98,28 @@ export function Navbar() {
               </button>
 
               {productsOpen && (
-                <div className="absolute top-full left-0 w-72 rounded-md border border-border bg-background p-2 shadow-xl">
+                <div className="absolute top-full left-0 w-80 rounded-md border border-border bg-background p-2 shadow-xl">
                   <div className="mb-1 border-b border-border pb-1">
                     <Link
                       href="/products"
                       onClick={() => setProductsOpen(false)}
-                      className="flex items-center justify-between rounded px-3 py-2 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
+                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
                     >
-                      <span>All Products</span>
-                      <span aria-hidden="true">→</span>
+                      <span>{NAV_CONTENT.allProducts}</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-6 w-6 shrink-0 -translate-x-1 items-center justify-center rounded-[4px] bg-brand text-white opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:bg-brand-hover group-hover:opacity-100"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                            stroke="currentColor"
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
                     </Link>
                   </div>
                   {PRODUCTS_MENU.map((item) => (
@@ -114,13 +127,29 @@ export function Navbar() {
                       key={item.label}
                       href={item.href}
                       onClick={() => setProductsOpen(false)}
-                      className="block rounded px-3 py-2.5 transition-colors hover:bg-surface"
+                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 transition-colors hover:bg-surface"
                     >
-                      <span className="block text-sm font-semibold text-foreground">
-                        {item.label}
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-brand">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted">
+                          {item.description}
+                        </span>
                       </span>
-                      <span className="mt-0.5 block text-xs text-muted">
-                        {item.description}
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-6 w-6 shrink-0 -translate-x-1 items-center justify-center rounded-[4px] bg-brand text-white opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:bg-brand-hover group-hover:opacity-100"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                            stroke="currentColor"
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
                       </span>
                     </Link>
                   ))}
