@@ -15,5 +15,5 @@ export type LOGIN_MODALContent = typeof LOGIN_MODAL_CONTENT;
 
 export const LOGIN_MODAL_MESSAGES = {
   demoNotice:
-    "Demo portal preview — please contact your Telemko account manager for live credentials.",
+    "It's just a test for my Internship so there is no any login id created just the interface.",
 } as const;
