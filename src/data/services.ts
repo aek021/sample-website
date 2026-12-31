@@ -1,7 +1,10 @@
 import type { DetailModalItem } from "@/components/DetailModal";
+import type { SplitFeatureItem } from "@/components/FeatureSplitBand";
 
 export interface ServiceDetail extends DetailModalItem {
   id: string;
+  featureHeading: string;
+  featureItems: SplitFeatureItem[];
 }
 
 export const SERVICES_DATA: ServiceDetail[] = [
@@ -18,6 +21,29 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Ruptela and Teltonika devices engineered for commercial fleet duty",
       "TelemkoTrack platform built for 99.9% server uptime and accurate reporting",
       "CE & E26 certified reliability for trucks, vans, buses, and machinery",
+    ],
+    featureHeading: "Our quality standards and hardware",
+    featureItems: [
+      {
+        title: "99.8% Build Quality",
+        description:
+          "European-manufactured GPS, GLONASS, and GSM hardware built for continuous field reliability.",
+      },
+      {
+        title: "Ruptela & Teltonika",
+        description:
+          "Proven tracking devices engineered for trucks, vans, buses, and heavy machinery.",
+      },
+      {
+        title: "99.9% Server Uptime",
+        description:
+          "TelemkoTrack keeps every vehicle connected with dependable real-time monitoring and reports.",
+      },
+      {
+        title: "CE & E26 Certified",
+        description:
+          "Automotive-grade certification tested for vibration, voltage stability, and harsh duty.",
+      },
     ],
     specs: [
       { label: "Origin", value: "Made in Europe (EU)" },
@@ -45,6 +71,29 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Eco Drive coaching insights to cut wear-and-tear expenses",
       "Integrated transport control tailored to your business model",
     ],
+    featureHeading: "Our business and fleet solutions",
+    featureItems: [
+      {
+        title: "Fleet Cost Analysis",
+        description:
+          "Pinpoint fuel loss, excessive idling, and route waste across every commercial vehicle.",
+      },
+      {
+        title: "Custom Dashboards",
+        description:
+          "Automated KPI reports and tailored workflows aligned to how your operations team works.",
+      },
+      {
+        title: "Eco Drive Insights",
+        description:
+          "Identify harsh braking, speeding, and bad driving habits to lower wear-and-tear expenses.",
+      },
+      {
+        title: "Integrated Control",
+        description:
+          "Connect drivers, vehicles, tasks, and API integrations into one transport management view.",
+      },
+    ],
     specs: [
       { label: "Focus", value: "Profit & efficiency" },
       { label: "Customization", value: "Client-specific workflows" },
@@ -71,6 +120,29 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Remote diagnostics, alert tuning, and dashboard guidance",
       "Fast response to keep every vehicle monitored with zero blind spots",
     ],
+    featureHeading: "Our customer support commitment",
+    featureItems: [
+      {
+        title: "24/7 Assistance",
+        description:
+          "Round-the-clock technical help for active fleet deployments wherever and whenever needed.",
+      },
+      {
+        title: "Lifetime Support",
+        description:
+          "Ongoing product support from dedicated Telemko specialists across every installed unit.",
+      },
+      {
+        title: "Remote Diagnostics",
+        description:
+          "Fast alert tuning, device health checks, and step-by-step dashboard guidance.",
+      },
+      {
+        title: "Rapid Resolution",
+        description:
+          "Responsive service designed to keep your fleet visible with zero operational blind spots.",
+      },
+    ],
     specs: [
       { label: "Availability", value: "24/7 assistance" },
       { label: "Coverage", value: "Lifetime product support" },
@@ -96,6 +168,29 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Safe 12/24V wiring integration across light and heavy vehicles",
       "Calibration for fuel sensors, ignition inputs, and door switches",
       "Live signal and data-reporting verification before handoff",
+    ],
+    featureHeading: "Our vehicle installation process",
+    featureItems: [
+      {
+        title: "Discreet Fitment",
+        description:
+          "Clean, tamper-resistant hardware installation performed by trained Telemko technicians.",
+      },
+      {
+        title: "12/24V Wiring",
+        description:
+          "Safe electrical integration across light cars, commercial vans, trucks, and machinery.",
+      },
+      {
+        title: "Sensor Calibration",
+        description:
+          "Accurate setup for fuel level sensors, ignition inputs, CANbus, and cargo door switches.",
+      },
+      {
+        title: "Live Verification",
+        description:
+          "Complete GPS signal and platform data verification before every vehicle handoff.",
+      },
     ],
     specs: [
       { label: "Technicians", value: "Trained professionals" },

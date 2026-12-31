@@ -15,25 +15,25 @@ export function Footer() {
   return (
     <>
       <footer className="border-t border-white/10 bg-[#1a1f26] text-white">
-        <div className="mx-auto max-w-[1360px] px-6 py-14 lg:px-10">
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="mx-auto max-w-[1360px] px-6 pt-7 pb-5 lg:px-10 lg:pt-8 lg:pb-5">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:flex lg:items-start lg:justify-between lg:gap-10">
             {/* Brand column */}
-            <div>
+            <div className="lg:max-w-[360px]">
               <Link href="/" aria-label={FOOTER_LABELS.brandHomeAriaLabel} className="inline-block">
                 <TelemkoLogo variant="light" />
               </Link>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/65">
                 {FOOTER_CONTENT.description}
               </p>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#ff7a7f]">
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-[#ff7a7f]">
                 {FOOTER_CONTENT.tagline}
               </p>
-              <SocialLinks className="mt-5" />
+              
             </div>
 
             {/* Products column */}
             <div>
-              <h3 className="text-base font-bold tracking-tight text-white">
+              <h3 className="text-lg font-bold tracking-tight text-white">
                 <Link
                   href="/products"
                   className="transition-colors hover:text-[#ff7a7f]"
@@ -41,7 +41,7 @@ export function Footer() {
                   {FOOTER_CONTENT.productsHeading}
                 </Link>
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <ul className="mt-4 space-y-2.5 text-[15px] text-white/70">
                 {PRODUCTS_DATA.map((product) => (
                   <li key={product.slug}>
                     <Link
@@ -57,7 +57,7 @@ export function Footer() {
 
             {/* Services column */}
             <div>
-              <h3 className="text-base font-bold tracking-tight text-white">
+              <h3 className="text-lg font-bold tracking-tight text-white">
                 <Link
                   href="/services"
                   className="transition-colors hover:text-[#ff7a7f]"
@@ -65,7 +65,7 @@ export function Footer() {
                   {FOOTER_CONTENT.servicesHeading}
                 </Link>
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <ul className="mt-4 space-y-2.5 text-[15px] text-white/70">
                 {SERVICES_DATA.map((service) => (
                   <li key={service.id}>
                     <Link
@@ -81,10 +81,10 @@ export function Footer() {
 
             {/* Company column */}
             <div>
-              <h3 className="text-base font-bold tracking-tight text-white">
+              <h3 className="text-lg font-bold tracking-tight text-white">
                 {FOOTER_CONTENT.companyHeading}
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <ul className="mt-4 space-y-2.5 text-[15px] text-white/70">
                 <li>
                   <Link
                     href="/about"
@@ -120,10 +120,13 @@ export function Footer() {
                 </li>
               </ul>
             </div>
+            
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-4 text-[15px] text-white/70 sm:flex-row sm:items-center">
+            <SocialLinks />
             <p>{FOOTER_CONTENT.copyright}</p>
+            
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link
                 href="/privacy-policy"
@@ -131,6 +134,7 @@ export function Footer() {
               >
                 {FOOTER_CONTENT.privacyLabel}
               </Link>
+              
               <Link
                 href="/terms-of-service"
                 className="transition-colors hover:text-[#ff7a7f]"

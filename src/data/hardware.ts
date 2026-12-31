@@ -33,8 +33,9 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Advanced GPS tracker built for heavy vehicles with direct CANbus (FMS) data reading and RS232/RS485 peripheral interfaces.",
     targetUse: "Trucks, tippers, heavy machinery, and long-haul commercial fleets",
-    image: "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
-    imageAlt: "Technical inspection of heavy vehicle engine systems for Ruptela FM-Pro4",
+    image: "/images/Screenshot_5.png",
+    imageAlt: "Ruptela FM-Pro4 GPS/GLONASS/GSM tracking terminal",
+    imageMode: "contain-light",
     features: [
       "Direct CANbus (FMS) vehicle parameter reading",
       "RS232 and RS485 serial interfaces for fuel sensors & ID readers",
@@ -58,8 +59,9 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Rugged IP67 waterproof and dustproof tracker with backup battery, fuel monitoring support, and remote engine blocking.",
     targetUse: "Standard commercial vehicles, exposed trailers, motorcycles, and outdoor equipment",
-    image: "/images/thumb.jpg",
-    imageAlt: "Engine bay inspection and rugged tracker installation for Ruptela FM-Eco4+ S",
+    image: "/images/Screenshot_6.png",
+    imageAlt: "Ruptela FM-Eco4+ S rugged IP67 GPS tracker",
+    imageMode: "contain-light",
     features: [
       "IP67-certified waterproof and dustproof protective housing",
       "Internal backup battery triggers tamper & disconnection alerts",
@@ -83,8 +85,9 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Compact, smart GPS tracker with Bluetooth connectivity, internal high-gain antennas, backup battery, and IP54 casing.",
     targetUse: "Cars, vans, rental fleets, taxis, delivery vehicles, and insurance telematics",
-    image: "/images/digitalized.jpg",
-    imageAlt: "Technician configuring Teltonika FMB920 light vehicle tracker",
+    image: "/images/Screenshot_7.png",
+    imageAlt: "Teltonika FMB920 compact GPS/GLONASS/GSM tracker",
+    imageMode: "contain-light",
     features: [
       "Compact smart form factor for discreet vehicle installation",
       "Bluetooth support for wireless sensors and hands-free audio",
@@ -108,8 +111,9 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Professional fleet tracker with dual-SIM redundancy, internal GSM and external GNSS antennas, and extended data transfer.",
     targetUse: "Cross-border logistics, interstate transport, and commercial fleets",
-    image: "/images/images.jpg",
-    imageAlt: "Multiple commercial fleet vehicles inside a professional service workshop",
+    image: "/images/Screenshot_8.png",
+    imageAlt: "Teltonika FMB125 dual-SIM professional fleet tracker",
+    imageMode: "contain-light",
     features: [
       "Dual-SIM functionality for reliable cross-border tracking",
       "External GNSS antenna for superior signal in challenging mounts",
@@ -133,8 +137,9 @@ export const HARDWARE_DEVICES: HardwareDevice[] = [
     description:
       "Easy plug-and-track real-time OBD tracker with Bluetooth connectivity, Micro SD card support, and anti-theft protection.",
     targetUse: "Fast deployments, light commercial cars, leasing, and OBD diagnostics",
-    image: "/images/toyota-owner-benefit-masthead-m2.webp",
-    imageAlt: "Technician inspecting a sedan in a bright service bay",
+    image: "/images/Screenshot_9.png",
+    imageAlt: "Teltonika FMB010 plug-and-track OBD GPS tracker",
+    imageMode: "contain-light",
     features: [
       "Simple plug-and-track installation via vehicle OBD port",
       "Reads on-board computer parameters including speed & RPM",

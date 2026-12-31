@@ -34,7 +34,7 @@ export const FOOTER_CONTENT: FooterContent = {
 };
 
 export interface SocialLinkItem {
-  id: "facebook" | "instagram" | "linkedin" | "youtube";
+  id: "facebook" | "instagram" | "linkedin" ;
   label: string;
   href: string;
 }
@@ -54,11 +54,6 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     id: "linkedin",
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/telemko",
-  },
-  {
-    id: "youtube",
-    label: "YouTube",
-    href: "https://www.youtube.com/results?search_query=Telemko",
   },
 ];
 

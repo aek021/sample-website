@@ -6,11 +6,36 @@ import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 
-import { NAV_CONTENT, NAV_LABELS, PRODUCTS_MENU } from "@/content/navbar";
+import {
+  NAV_CONTENT,
+  NAV_LABELS,
+  PRODUCTS_MENU,
+  SERVICES_MENU,
+} from "@/content/navbar";
+
+function DropdownArrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-6 w-6 shrink-0 -translate-x-1 items-center justify-center rounded-[4px] bg-brand text-white opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:bg-brand-hover group-hover:opacity-100"
+    >
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
@@ -19,6 +44,7 @@ export function Navbar() {
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     setMobileOpen(false);
+    setServicesOpen(false);
     setProductsOpen(false);
     setLoginOpen(false);
     if (pathname === "/") {
@@ -58,20 +84,97 @@ export function Navbar() {
               {NAV_CONTENT.home}
             </Link>
 
-            <Link href="/services" className={linkClass("/services")}>
-              {NAV_CONTENT.services}
-            </Link>
+            {/* Services dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setServicesOpen(true);
+                setProductsOpen(false);
+              }}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                onClick={() => {
+                  setServicesOpen((prev) => !prev);
+                  setProductsOpen(false);
+                }}
+                className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
+                  isActive("/services")
+                    ? `text-brand ${activeUnderline}`
+                    : "text-foreground"
+                }`}
+              >
+                <span>{NAV_CONTENT.services}</span>
+                <svg
+                  className={`h-3.5 w-3.5 text-brand transition-transform ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 5.75L8 10.25l4.5-4.5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              {servicesOpen && (
+                <div className="absolute top-full left-0 w-80 rounded-md border border-border bg-background p-2 shadow-xl">
+                  <div className="mb-1 border-b border-border pb-1">
+                    <Link
+                      href="/services"
+                      onClick={() => setServicesOpen(false)}
+                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
+                    >
+                      <span>{NAV_CONTENT.allServices}</span>
+                      <DropdownArrow />
+                    </Link>
+                  </div>
+                  {SERVICES_MENU.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setServicesOpen(false)}
+                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 transition-colors hover:bg-surface"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-brand">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted">
+                          {item.description}
+                        </span>
+                      </span>
+                      <DropdownArrow />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Products dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setProductsOpen(true)}
+              onMouseEnter={() => {
+                setProductsOpen(true);
+                setServicesOpen(false);
+              }}
               onMouseLeave={() => setProductsOpen(false)}
             >
               <button
                 type="button"
                 aria-expanded={productsOpen}
-                onClick={() => setProductsOpen((prev) => !prev)}
+                onClick={() => {
+                  setProductsOpen((prev) => !prev);
+                  setServicesOpen(false);
+                }}
                 className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
                   isActive("/products")
                     ? `text-brand ${activeUnderline}`
@@ -106,20 +209,7 @@ export function Navbar() {
                       className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
                     >
                       <span>{NAV_CONTENT.allProducts}</span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex h-6 w-6 shrink-0 -translate-x-1 items-center justify-center rounded-[4px] bg-brand text-white opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:bg-brand-hover group-hover:opacity-100"
-                      >
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
-                            stroke="currentColor"
-                            strokeWidth="2.1"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
+                      <DropdownArrow />
                     </Link>
                   </div>
                   {PRODUCTS_MENU.map((item) => (
@@ -137,20 +227,7 @@ export function Navbar() {
                           {item.description}
                         </span>
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex h-6 w-6 shrink-0 -translate-x-1 items-center justify-center rounded-[4px] bg-brand text-white opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:bg-brand-hover group-hover:opacity-100"
-                      >
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
-                            stroke="currentColor"
-                            strokeWidth="2.1"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
+                      <DropdownArrow />
                     </Link>
                   ))}
                 </div>
@@ -228,8 +305,24 @@ export function Navbar() {
                     : "text-foreground"
                 }`}
               >
-              {NAV_CONTENT.services}
-            </Link>
+                {NAV_CONTENT.services}
+              </Link>
+              <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
+                {SERVICES_MENU.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-1 text-sm ${
+                      pathname === item.href
+                        ? "font-semibold text-brand"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}

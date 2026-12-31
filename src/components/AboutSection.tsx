@@ -15,9 +15,11 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
         {/* Top split */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              {ABOUT_CONTENT.eyebrow}
-            </p>
+            {ABOUT_CONTENT.eyebrow !== ABOUT_CONTENT.heading && (
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+                {ABOUT_CONTENT.eyebrow}
+              </p>
+            )}
             <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
               {ABOUT_CONTENT.heading}
             </h2>
@@ -40,9 +42,37 @@ export function AboutSection({ compactTop = false }: { compactTop?: boolean }) {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
+              {!compactTop && (
+                <Link
+                  href={ABOUT_CONTENT.knowMoreCta.href}
+                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                >
+                  <span>{ABOUT_CONTENT.knowMoreCta.label}</span>
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    <path
+                      d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              )}
               <Link
                 href={ABOUT_CONTENT.primaryCta.href}
-                className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                className={`inline-flex h-11 items-center justify-center rounded-[4px] px-6 text-sm font-semibold transition-colors ${
+                  compactTop
+                    ? "bg-brand text-white hover:bg-brand-hover"
+                    : "border border-border-strong bg-background text-foreground hover:bg-surface"
+                }`}
               >
                 {ABOUT_CONTENT.primaryCta.label}
               </Link>

@@ -57,7 +57,7 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
     description:
       "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success.",
     longDescription:
-      "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success.The GPS tracking device with the Telemko's Fleet Management Software creates a solution that is suitable for all fleet types and sizes.",
+      "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success. The GPS tracking device with Telemko’s Fleet Management Software creates a solution that is suitable for all fleet types and sizes.",
     ctaLabel: "Read more",
     image: "/images/record.jpg",
     imageAlt: "Fleet specialist monitoring real-time vehicle tracking data on a tablet",
@@ -65,8 +65,28 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Fast and effective fleet management",
       "Secure cargo and passengers",
       "Safe and effective vehicle use",
-
     ],
+    features: {
+      eyebrow: "Fleet Control Features",
+      heading: "Our fleet monitoring and control solutions",
+      items: [
+        {
+          title: "Fast and effective fleet management",
+          description:
+            "Monitor live vehicle locations, routes, and trip status from one dashboard for quicker dispatch decisions.",
+        },
+        {
+          title: "Secure cargo and passengers",
+          description:
+            "Keep cargo, vehicles, and passengers under constant watch with instant geofence and movement alerts.",
+        },
+        {
+          title: "Safe and effective vehicle use",
+          description:
+            "Track mileage, engine usage, and driving patterns to reduce waste and prevent unauthorized vehicle operation.",
+        },
+      ],
+    },
     specs: [
       { label: "Tracking", value: "Real-time GPS & GLONASS" },
       { label: "Platform", value: "TelemkoTrack" },

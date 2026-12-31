@@ -16,6 +16,7 @@ export interface AboutContent {
   diagramAlt: string;
   primaryCta: CtaLink;
   secondaryCta: CtaLink;
+  knowMoreCta: CtaLink;
   illustrationImage: string;
   illustrationAlt: string;
   missionLabel: string;
@@ -47,8 +48,8 @@ export const PROMISE_VALUES = [
 
 export const ABOUT_CONTENT: AboutContent = {
   id: "about",
-  eyebrow: "About Telemko",
-  heading: "Redefine Logistics.",
+  eyebrow: "About Us",
+  heading: "About Us",
   paragraphs: [
     "We are a telematics-based company delivering GPS tracking and real-time vehicle monitoring\u2014helping businesses lower vehicle expenses, reduce risk, and increase revenue.",
     "Our complete transport management solution works as one integrated system: European GPS hardware and accessories, real-time monitoring software, connectivity, and dedicated support.",
@@ -58,6 +59,7 @@ export const ABOUT_CONTENT: AboutContent = {
     "Hardware plus Software plus Accessories plus Support equals Full Solution",
   primaryCta: { label: "Contact our team", href: "/contact#contact" },
   secondaryCta: { label: "Explore hardware", href: "/products/hardware" },
+  knowMoreCta: { label: "Know more", href: "/about" },
   illustrationImage: "/parts 2.jpg",
   illustrationAlt:
     "Exploded vehicle silhouette assembled from precision automotive components",
