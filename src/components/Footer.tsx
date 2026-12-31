@@ -5,8 +5,8 @@ import { useState } from "react";
 import { TelemkoLogo } from "./TelemkoLogo";
 import { LoginModal } from "./LoginModal";
 import { SocialLinks } from "./SocialLinks";
-import { PRODUCTS_DATA } from "@/data/site";
-import { SERVICES_DATA } from "@/data/services";
+import { PRODUCTS_DATA } from "@/content/products";
+import { SERVICES_DATA } from "@/content/services";
 import { FOOTER_CONTENT, FOOTER_LABELS } from "@/content/footer";
 
 export function Footer() {

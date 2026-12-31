@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { SERVICES_DATA } from "@/data/services";
+import { SERVICES_DATA } from "@/content/services";
 import { SERVICES_SECTION_CONTENT } from "@/content/servicesSection";
 
 const SERVICE_ICONS = [
@@ -64,15 +64,15 @@ export function ServicesSection() {
         <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              {SERVICES_SECTION_CONTENT.services}</p>
+              {SERVICES_SECTION_CONTENT.eyebrow}</p>
             <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl">
-              {SERVICES_SECTION_CONTENT.builtForFleetsThatDemand}</h2>
+              {SERVICES_SECTION_CONTENT.heading}</h2>
           </div>
           <Link
-            href={SERVICES_SECTION_CONTENT.services2}
+            href={SERVICES_SECTION_CONTENT.viewAllHref}
             className="text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
           >
-            {SERVICES_SECTION_CONTENT.viewAllServices}</Link>
+            {SERVICES_SECTION_CONTENT.viewAllLabel}</Link>
         </div>
 
         {/* 4-column cards with smooth bottom-to-top animated reveal */}
@@ -171,7 +171,7 @@ export function ServicesSection() {
                       onClick={(event) => event.stopPropagation()}
                       className="inline-flex items-center gap-3 text-[15px] font-semibold text-white transition-colors hover:text-[#ff7a7f]"
                     >
-                      <span>{SERVICES_SECTION_CONTENT.knowMore}</span>
+                      <span>{SERVICES_SECTION_CONTENT.knowMoreLabel}</span>
                       <span className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] bg-brand text-white transition-colors hover:bg-brand-hover">
                         <svg
                           width="14"

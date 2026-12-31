@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { FeatureSplitBand } from "@/components/FeatureSplitBand";
 import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { Footer } from "@/components/Footer";
-import { SERVICES_DATA } from "@/data/services";
+import { SERVICES_DATA } from "@/content/services";
 import { SERVICE_DETAIL_PAGE_CONTENT } from "@/content/serviceDetailPage";
 
 export function generateStaticParams() {
@@ -24,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICES_DATA.find((item) => item.id === slug);
   if (!service) {
-    return { title: "Service Not Found — Telemko" };
+    return { title: SERVICE_DETAIL_PAGE_CONTENT.notFoundTitle };
   }
   return {
     title: `${service.title} — Telemko Services`,
@@ -79,12 +79,12 @@ async function ServiceDetailContent({
         image={service.image}
         imageAlt={service.imageAlt}
         primaryCta={{
-          label: service.ctaLabel ?? "Contact us",
-          href: SERVICE_DETAIL_PAGE_CONTENT.contactContact,
+          label: service.ctaLabel ?? SERVICE_DETAIL_PAGE_CONTENT.defaultCtaLabel,
+          href: SERVICE_DETAIL_PAGE_CONTENT.contactHref,
         }}
         secondaryCta={{
-          label: SERVICE_DETAIL_PAGE_CONTENT.backToServices,
-          href: SERVICE_DETAIL_PAGE_CONTENT.services,
+          label: SERVICE_DETAIL_PAGE_CONTENT.backToServicesLabel,
+          href: SERVICE_DETAIL_PAGE_CONTENT.servicesHref,
         }}
       />
 
@@ -114,10 +114,10 @@ async function ServiceDetailContent({
             </dl>
 
             <Link
-              href={SERVICE_DETAIL_PAGE_CONTENT.contactContact}
+              href={SERVICE_DETAIL_PAGE_CONTENT.contactHref}
               className="inline-flex h-11 shrink-0 items-center justify-center rounded-[5px] bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
             >
-              {service.ctaLabel ?? "Contact us"}
+              {service.ctaLabel ?? SERVICE_DETAIL_PAGE_CONTENT.defaultCtaLabel}
             </Link>
           </div>
         </section>

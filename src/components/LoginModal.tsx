@@ -36,17 +36,17 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
-              {LOGIN_MODAL_CONTENT.clientPortal}</p>
+              {LOGIN_MODAL_CONTENT.eyebrow}</p>
             <h2
               id="login-modal-title"
               className="mt-1 text-2xl font-bold tracking-tight text-foreground"
             >
-              {LOGIN_MODAL_CONTENT.signInToTelemko}</h2>
+              {LOGIN_MODAL_CONTENT.title}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={LOGIN_MODAL_CONTENT.closeLoginModal}
+            aria-label={LOGIN_MODAL_CONTENT.closeAriaLabel}
             className="inline-flex h-8 w-8 items-center justify-center rounded text-muted transition-colors hover:bg-surface hover:text-foreground"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -58,7 +58,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="portal-email" className="mb-1.5 block text-xs font-semibold text-foreground">
-              {LOGIN_MODAL_CONTENT.workEmail}</label>
+              {LOGIN_MODAL_CONTENT.emailLabel}</label>
             <input
               id="portal-email"
               type="email"
@@ -68,13 +68,13 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 setEmail(e.target.value);
                 setMessage(null);
               }}
-              placeholder={LOGIN_MODAL_CONTENT.nameCompanyCom}
+              placeholder={LOGIN_MODAL_CONTENT.emailPlaceholder}
               className="h-11 w-full rounded border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
             />
           </div>
           <div>
             <label htmlFor="portal-password" className="mb-1.5 block text-xs font-semibold text-foreground">
-              {LOGIN_MODAL_CONTENT.password}</label>
+              {LOGIN_MODAL_CONTENT.passwordLabel}</label>
             <input
               id="portal-password"
               type="password"
@@ -84,7 +84,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 setPassword(e.target.value);
                 setMessage(null);
               }}
-              placeholder={LOGIN_MODAL_CONTENT.enterYourPassword}
+              placeholder={LOGIN_MODAL_CONTENT.passwordPlaceholder}
               className="h-11 w-full rounded border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
             />
           </div>
@@ -99,7 +99,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
             type="submit"
             className="inline-flex h-11 w-full items-center justify-center rounded-[4px] bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
           >
-            {LOGIN_MODAL_CONTENT.login}</button>
+            {LOGIN_MODAL_CONTENT.submitLabel}</button>
         </form>
       </div>
     </div>

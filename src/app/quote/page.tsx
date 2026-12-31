@@ -3,13 +3,9 @@ import { Navbar } from "@/components/Navbar";
 import { PageHero } from "@/components/PageHero";
 import { QuoteSection } from "@/components/QuoteSection";
 import { Footer } from "@/components/Footer";
-import { QUOTE_CONTENT } from "@/content/quote";
+import { QUOTE_CONTENT, QUOTE_METADATA } from "@/content/quote";
 
-export const metadata: Metadata = {
-  title: "Get a Quote — Telemko | Monitoring Assets",
-  description:
-    "Request a tailored quote for European GPS tracking devices, accessories, and TelemkoTrack fleet monitoring software.",
-};
+export const metadata: Metadata = QUOTE_METADATA;
 
 export default function QuotePage() {
   return (

@@ -88,7 +88,7 @@ async function SolutionDetailContent({
         image={solution.image}
         imageAlt={solution.imageAlt}
         primaryCta={{ label: "Get a Quote", href: "/quote#quote" }}
-        secondaryCta={{ label: "← Back to Services", href: "/services#solutions" }}
+        secondaryCta={{ label: "← Back to Solutions", href: "/solutions" }}
       />
 
       <FeatureSplitBand

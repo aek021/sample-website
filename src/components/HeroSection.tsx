@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { HERO_CONTENT } from "@/content/hero";
 
-export function HeroCarousel() {
+export function HeroSection() {
   return (
     <section
       id={HERO_CONTENT.id}

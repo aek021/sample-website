@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ACCESSORIES_DATA } from "@/data/accessories";
+import { ACCESSORIES_DATA } from "@/content/accessories";
 
 export function AccessoriesShowcase() {
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});

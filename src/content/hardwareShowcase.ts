@@ -1,11 +1,14 @@
 // components/HardwareShowcase.tsx content: every user-visible string moved out of the markup.
 
 export const HARDWARE_SHOWCASE_CONTENT = {
-  europeanGPSTrackers: "European GPS Trackers",
-  hardwareDevices: "Hardware Devices",
-  selectAnyDeviceCardTo: "Select any device card to open its dedicated specifications and feature page.",
-  filterHardwareByManufacturer: "Filter hardware by manufacturer",
-  knowMore: "Know more",
+  eyebrow: "European GPS Trackers",
+  heading: "Hardware Devices",
+  description:
+    "Select any device card to flip for a quick overview or open its full specifications page.",
+  filterAriaLabel: "Filter hardware by manufacturer",
+  knowMoreLabel: "Know more",
+  detailsLabel: "Details",
+  backLabel: "Back",
 } as const;
 
-export type HARDWARE_SHOWCASEContent = typeof HARDWARE_SHOWCASE_CONTENT;
+export type HardwareShowcaseContent = typeof HARDWARE_SHOWCASE_CONTENT;

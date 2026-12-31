@@ -1,17 +1,17 @@
 // components/LoginModal.tsx content: every user-visible string moved out of the markup.
 
 export const LOGIN_MODAL_CONTENT = {
-  clientPortal: "Client Portal",
-  signInToTelemko: "Sign in to Telemko",
-  closeLoginModal: "Close login modal",
-  workEmail: "Work Email",
-  nameCompanyCom: "name@company.com",
-  password: "Password",
-  enterYourPassword: "Enter your password",
-  login: "Login",
+  eyebrow: "Client Portal",
+  title: "Sign in to Telemko",
+  closeAriaLabel: "Close login modal",
+  emailLabel: "Work Email",
+  emailPlaceholder: "name@company.com",
+  passwordLabel: "Password",
+  passwordPlaceholder: "Enter your password",
+  submitLabel: "Login",
 } as const;
 
-export type LOGIN_MODALContent = typeof LOGIN_MODAL_CONTENT;
+export type LoginModalContent = typeof LOGIN_MODAL_CONTENT;
 
 export const LOGIN_MODAL_MESSAGES = {
   demoNotice:

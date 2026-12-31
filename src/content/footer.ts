@@ -34,8 +34,10 @@ export const FOOTER_CONTENT: FooterContent = {
 };
 
 export interface SocialLinkItem {
-  id: "facebook" | "instagram" | "linkedin" ;
+  id: "facebook" | "instagram" | "linkedin";
   label: string;
+  handle: string;
+  tagline: string;
   href: string;
 }
 
@@ -43,16 +45,22 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: "facebook",
     label: "Facebook",
+    handle: "@telemko",
+    tagline: "Updates & news",
     href: "https://www.facebook.com/telemko",
   },
   {
     id: "instagram",
     label: "Instagram",
+    handle: "@telemko",
+    tagline: "Field highlights",
     href: "https://www.instagram.com/telemko",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
+    handle: "Telemko",
+    tagline: "Company & fleet",
     href: "https://www.linkedin.com/company/telemko",
   },
 ];
@@ -60,4 +68,5 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
 export const FOOTER_LABELS = {
   brandHomeAriaLabel: "Telemko home",
   socialNavAriaLabel: "Social media links",
+  connectHeading: "Connect with us",
 } as const;

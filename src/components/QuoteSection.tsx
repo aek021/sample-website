@@ -69,18 +69,12 @@ export function QuoteSection() {
           </p>
 
           <ul className="mt-7 space-y-2.5 text-sm text-white/80">
-            <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              <span>Ruptela &amp; Teltonika European GPS hardware</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              <span>TelemkoTrack platform &amp; telemetry accessories</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              <span>Professional installation &amp; lifetime support</span>
-            </li>
+            {QUOTE_CONTENT.highlights.map((highlight) => (
+              <li key={highlight} className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                <span>{highlight}</span>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -112,23 +106,23 @@ export function QuoteSection() {
               </p>
               <dl className="mx-auto mt-5 max-w-sm rounded-[6px] border border-border bg-surface p-4 text-left text-xs">
                 <div className="flex justify-between gap-2 py-1">
-                  <dt className="text-muted">Full Name</dt>
+                  <dt className="text-muted">{QUOTE_CONTENT.confirmationLabels.fullName}</dt>
                   <dd className="font-semibold text-foreground">{fullName}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-1">
-                  <dt className="text-muted">Device</dt>
+                  <dt className="text-muted">{QUOTE_CONTENT.confirmationLabels.device}</dt>
                   <dd className="font-semibold text-foreground">{deviceName}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-1">
-                  <dt className="text-muted">Quantity</dt>
+                  <dt className="text-muted">{QUOTE_CONTENT.confirmationLabels.quantity}</dt>
                   <dd className="font-semibold text-foreground">{quantity}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-1">
-                  <dt className="text-muted">Email</dt>
+                  <dt className="text-muted">{QUOTE_CONTENT.confirmationLabels.email}</dt>
                   <dd className="font-semibold text-foreground">{email}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-1">
-                  <dt className="text-muted">Phone</dt>
+                  <dt className="text-muted">{QUOTE_CONTENT.confirmationLabels.phone}</dt>
                   <dd className="font-semibold text-foreground">{phone}</dd>
                 </div>
               </dl>

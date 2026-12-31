@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/Navbar";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { HeroSection } from "@/components/HeroSection";
 import { SplitHighlight } from "@/components/SplitHighlight";
 import { ServicesSection } from "@/components/ServicesSection";
 import { SolutionsSection } from "@/components/SolutionsSection";
@@ -14,7 +14,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        <HeroCarousel />
+        <HeroSection />
         <SplitHighlight />
         <ServicesSection />
         <SolutionsSection surface="muted" />

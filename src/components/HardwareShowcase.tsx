@@ -7,7 +7,7 @@ import {
   HARDWARE_BRANDS,
   HARDWARE_DEVICES,
   type HardwareBrand,
-} from "@/data/hardware";
+} from "@/content/hardware";
 import { HARDWARE_SHOWCASE_CONTENT } from "@/content/hardwareShowcase";
 
 type BrandFilter = "All" | HardwareBrand;
@@ -35,20 +35,20 @@ export function HardwareShowcase() {
         <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              {HARDWARE_SHOWCASE_CONTENT.europeanGPSTrackers}
+              {HARDWARE_SHOWCASE_CONTENT.eyebrow}
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
-              {HARDWARE_SHOWCASE_CONTENT.hardwareDevices}
+              {HARDWARE_SHOWCASE_CONTENT.heading}
             </h2>
             <p className="mt-2 text-[15px] text-muted">
-              {HARDWARE_SHOWCASE_CONTENT.selectAnyDeviceCardTo}
+              {HARDWARE_SHOWCASE_CONTENT.description}
             </p>
           </div>
 
           <div
             className="flex flex-wrap items-center gap-2.5"
             role="tablist"
-            aria-label={HARDWARE_SHOWCASE_CONTENT.filterHardwareByManufacturer}
+            aria-label={HARDWARE_SHOWCASE_CONTENT.filterAriaLabel}
           >
             {HARDWARE_BRANDS.map((item) => {
               const isActive = brand === item;
@@ -150,7 +150,7 @@ export function HardwareShowcase() {
                         }}
                         className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-[5px] bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                       >
-                        <span>Details</span>
+                        <span>{HARDWARE_SHOWCASE_CONTENT.detailsLabel}</span>
                         <svg
                           width="13"
                           height="13"
@@ -208,7 +208,7 @@ export function HardwareShowcase() {
                             strokeLinejoin="round"
                           />
                         </svg>
-                        <span>Back</span>
+                        <span>{HARDWARE_SHOWCASE_CONTENT.backLabel}</span>
                       </button>
 
                       <Link
@@ -216,7 +216,7 @@ export function HardwareShowcase() {
                         onClick={(event) => event.stopPropagation()}
                         className="inline-flex items-center gap-2 rounded-[5px] bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                       >
-                        <span>{HARDWARE_SHOWCASE_CONTENT.knowMore}</span>
+                        <span>{HARDWARE_SHOWCASE_CONTENT.knowMoreLabel}</span>
                         <svg
                           width="13"
                           height="13"

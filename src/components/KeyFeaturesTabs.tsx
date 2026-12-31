@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { ProductCapability } from "@/data/site";
+import type { ProductCapability } from "@/content/products";
 
 interface KeyFeaturesTabsProps {
   heading: string;

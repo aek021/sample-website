@@ -6,9 +6,9 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { Footer } from "@/components/Footer";
-import { PRODUCTS_DATA, getProductBySlug } from "@/data/site";
-import { HARDWARE_DEVICES } from "@/data/hardware";
-import { toCapabilitySlug } from "@/components/ProductCapabilitiesGrid";
+import { PRODUCTS_DATA, getProductBySlug } from "@/content/products";
+import { HARDWARE_DEVICES } from "@/content/hardware";
+import { toCapabilitySlug } from "@/lib/slug";
 import { PRODUCT_FEATURE_PAGE_CONTENT } from "@/content/productFeaturePage";
 
 interface ResolvedFeature {
@@ -35,7 +35,7 @@ function resolveFeature(slug: string, feature: string): ResolvedFeature | null {
       eyebrow: `${device.brand} · ${device.category}`,
       title: device.name,
       description: device.description,
-      noteLabel: "Best for",
+      noteLabel: PRODUCT_FEATURE_PAGE_CONTENT.bestForLabel,
       noteText: device.targetUse,
       image: device.image,
       imageAlt: device.imageAlt,
@@ -43,8 +43,8 @@ function resolveFeature(slug: string, feature: string): ResolvedFeature | null {
       useEnhancedFilter: device.useEnhancedFilter,
       highlights: device.features,
       specs: device.specs,
-      backLabel: "← Back to Hardware",
-      backHref: "/products/hardware",
+      backLabel: PRODUCT_FEATURE_PAGE_CONTENT.backToHardwareLabel,
+      backHref: PRODUCT_FEATURE_PAGE_CONTENT.backToHardwareHref,
     };
   }
 
@@ -59,22 +59,22 @@ function resolveFeature(slug: string, feature: string): ResolvedFeature | null {
   const displayName = product.headline ?? product.name;
 
   return {
-    eyebrow: `${displayName} · Feature`,
+    eyebrow: `${displayName} · ${PRODUCT_FEATURE_PAGE_CONTENT.featureEyebrowSuffix}`,
     title: capability.title,
     description: capability.description,
-    noteLabel: "Platform",
+    noteLabel: PRODUCT_FEATURE_PAGE_CONTENT.platformLabel,
     noteText: product.longDescription,
     image: capability.image,
     imageAlt: capability.imageAlt,
     useEnhancedFilter: capability.useEnhancedFilter,
     highlights: [
       capability.description,
-      `Included as part of Telemko ${displayName}`,
-      "Supported by 24/7 customer service and lifetime product assistance",
-      "Configured around your fleet's unique operational workflow",
+      `${PRODUCT_FEATURE_PAGE_CONTENT.includedPrefix} ${displayName}`,
+      PRODUCT_FEATURE_PAGE_CONTENT.supportHighlight,
+      PRODUCT_FEATURE_PAGE_CONTENT.workflowHighlight,
     ],
     specs: product.techSpecs,
-    backLabel: `← Back to ${product.name}`,
+    backLabel: `${PRODUCT_FEATURE_PAGE_CONTENT.backToProductPrefix} ${product.name}`,
     backHref: `/products/${product.slug}`,
   };
 }
@@ -105,7 +105,7 @@ export async function generateMetadata({
   const { slug, feature } = await params;
   const resolved = resolveFeature(slug, feature);
   if (!resolved) {
-    return { title: "Details Not Found — Telemko" };
+    return { title: PRODUCT_FEATURE_PAGE_CONTENT.notFoundTitle };
   }
   return {
     title: `${resolved.title} — Telemko`,
@@ -226,10 +226,10 @@ async function FeatureDetailContent({
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href={PRODUCT_FEATURE_PAGE_CONTENT.contactContact}
+                href={PRODUCT_FEATURE_PAGE_CONTENT.quoteHref}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
               >
-                {PRODUCT_FEATURE_PAGE_CONTENT.requestQuote}</Link>
+                {PRODUCT_FEATURE_PAGE_CONTENT.requestQuoteLabel}</Link>
               <Link
                 href={item.backHref}
                 className="inline-flex h-11 items-center justify-center rounded-[5px] border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:bg-surface"

@@ -7,7 +7,7 @@ import { HardwareShowcase } from "@/components/HardwareShowcase";
 import { AccessoriesShowcase } from "@/components/AccessoriesShowcase";
 import { KeyFeaturesTabs } from "@/components/KeyFeaturesTabs";
 import { Footer } from "@/components/Footer";
-import { PRODUCTS_DATA, getProductBySlug } from "@/data/site";
+import { PRODUCTS_DATA, getProductBySlug } from "@/content/products";
 import { PRODUCT_DETAIL_PAGE_CONTENT } from "@/content/productDetailPage";
 
 export function generateStaticParams() {

@@ -1,11 +1,11 @@
 // components/ServicesSection.tsx content: every user-visible string moved out of the markup.
 
 export const SERVICES_SECTION_CONTENT = {
-  services: "Services",
-  builtForFleetsThatDemand: "Built for fleets that demand reliability.",
-  services2: "/services",
-  viewAllServices: "View all services →",
-  knowMore: "Know more",
+  eyebrow: "Services",
+  heading: "Built for fleets that demand reliability.",
+  viewAllHref: "/services",
+  viewAllLabel: "View all services →",
+  knowMoreLabel: "Know more",
 } as const;
 
-export type SERVICES_SECTIONContent = typeof SERVICES_SECTION_CONTENT;
+export type ServicesSectionContent = typeof SERVICES_SECTION_CONTENT;

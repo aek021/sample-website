@@ -67,7 +67,7 @@ export function ContactSection() {
             </div>
           </dl>
 
-          <SocialLinks className="mt-6" />
+          <SocialLinks variant="cards" className="mt-7" />
         </div>
 
         <div className="rounded-md bg-background p-7 text-foreground shadow-2xl sm:p-9">

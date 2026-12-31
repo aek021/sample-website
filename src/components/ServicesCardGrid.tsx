@@ -1,4 +1,4 @@
-import { SERVICES_DATA } from "@/data/services";
+import { SERVICES_DATA } from "@/content/services";
 import { EditorialCard } from "./EditorialCard";
 
 export function ServicesCardGrid() {

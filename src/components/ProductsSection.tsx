@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRODUCTS_DATA } from "@/data/site";
+import { PRODUCTS_DATA } from "@/content/products";
 import { EditorialCard } from "./EditorialCard";
 import { PRODUCTS_SECTION_CONTENT } from "@/content/productsSection";
 
@@ -28,15 +28,15 @@ export function ProductsSection({
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                {PRODUCTS_SECTION_CONTENT.products}</p>
+                {PRODUCTS_SECTION_CONTENT.eyebrow}</p>
               <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
-                {PRODUCTS_SECTION_CONTENT.hardwareSoftwareAccessoriesBuiltTo}</h2>
+                {PRODUCTS_SECTION_CONTENT.heading}</h2>
             </div>
             <Link
-              href={PRODUCTS_SECTION_CONTENT.products2}
+              href={PRODUCTS_SECTION_CONTENT.viewAllHref}
               className="text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
             >
-              {PRODUCTS_SECTION_CONTENT.exploreAllProducts}</Link>
+              {PRODUCTS_SECTION_CONTENT.viewAllLabel}</Link>
           </div>
         )}
 
