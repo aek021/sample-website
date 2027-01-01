@@ -10,6 +10,7 @@ import { PRODUCTS_DATA, getProductBySlug } from "@/content/products";
 import { HARDWARE_DEVICES } from "@/content/hardware";
 import { toCapabilitySlug } from "@/lib/slug";
 import { PRODUCT_FEATURE_PAGE_CONTENT } from "@/content/productFeaturePage";
+import { RelatedProductsSection } from "@/components/RelatedProductsSection";
 
 interface ResolvedFeature {
   eyebrow: string;
@@ -240,6 +241,15 @@ async function FeatureDetailContent({
           </div>
         </div>
       </section>
+
+      {slug === "hardware" && (
+        <RelatedProductsSection
+          category="hardware"
+          currentId={feature}
+          products={HARDWARE_DEVICES}
+          hrefPrefix="/products/hardware"
+        />
+      )}
 
       <GetInTouchBanner />
     </>

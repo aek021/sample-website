@@ -8,6 +8,7 @@ import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { Footer } from "@/components/Footer";
 import { ACCESSORIES_DATA } from "@/content/accessories";
 import { PRODUCT_FEATURE_PAGE_CONTENT } from "@/content/productFeaturePage";
+import { RelatedProductsSection } from "@/components/RelatedProductsSection";
 
 interface ResolvedAccessory {
   id: string;
@@ -158,6 +159,13 @@ async function AccessoryDetailContent({
           </div>
         </div>
       </section>
+
+      <RelatedProductsSection
+        category="accessories"
+        currentId={id}
+        products={ACCESSORIES_DATA}
+        hrefPrefix="/products/accessories"
+      />
 
       <GetInTouchBanner />
     </>
