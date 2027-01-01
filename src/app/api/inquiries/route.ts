@@ -1,3 +1,4 @@
+
 import { sql } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -13,6 +14,18 @@ export async function POST(request: NextRequest) {
         { message: "Please fill in all required fields" },
         { status: 400 }
       );
+    }
+
+    // Validate phone number (only if provided)
+    if (phone) {
+      const phoneRegex = /^\+?[0-9\s()-]{7,20}$/;
+
+      if (!phoneRegex.test(phone.trim())) {
+        return NextResponse.json(
+          { message: "Please enter a valid phone number" },
+          { status: 400 }
+        );
+      }
     }
 
     // Insert inquiry into database
