@@ -10,6 +10,7 @@ export default function PrivacyPolicyPage() {
       title={PRIVACY_POLICY_PAGE.title}
       subtitle={PRIVACY_POLICY_PAGE.subtitle}
       lastUpdated={PRIVACY_POLICY_PAGE.lastUpdated}
+      dateLabel={PRIVACY_POLICY_PAGE.dateLabel}
       sections={PRIVACY_POLICY_PAGE.sections}
     />
   );

@@ -13,6 +13,7 @@ interface PolicyPageLayoutProps {
   title: string;
   subtitle: string;
   lastUpdated: string;
+  dateLabel?: string;
   sections: PolicySection[];
 }
 
@@ -20,6 +21,7 @@ export function PolicyPageLayout({
   title,
   subtitle,
   lastUpdated,
+  dateLabel = "Last updated",
   sections,
 }: PolicyPageLayoutProps) {
   return (
@@ -39,7 +41,7 @@ export function PolicyPageLayout({
               {subtitle}
             </p>
             <p className="mt-5 font-mono text-xs text-white/55">
-              Last updated: {lastUpdated}
+              {dateLabel}: {lastUpdated}
             </p>
           </div>
         </section>
