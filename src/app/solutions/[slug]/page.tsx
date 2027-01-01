@@ -88,7 +88,7 @@ async function SolutionDetailContent({
         image={solution.image}
         imageAlt={solution.imageAlt}
         primaryCta={{ label: "Get a Quote", href: "/quote#quote" }}
-        secondaryCta={{ label: "← Back to Solutions", href: "/solutions" }}
+        secondaryCta={{ label: "← Back to Services", href: "/services#solutions" }}
       />
 
       <FeatureSplitBand
@@ -98,43 +98,63 @@ async function SolutionDetailContent({
       />
 
       {solution.howItWorks && (
-        <FeatureSplitBand
-          heading={solution.howItWorks.heading}
-          items={solution.howItWorks.steps.map((step) => ({
-            title: `${step.number}. ${step.title}`,
-            description: step.description,
-          }))}
-          surface="muted"
-        />
-      )}
+        <section className="border-t border-border bg-surface py-16 lg:py-24">
+          <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
+            <div>
+              <h2 className="text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-[42px]">
+                {solution.howItWorks.eyebrow}
+              </h2>
+            </div>
 
-      {solution.sensors && (
-        <FeatureSplitBand
-          heading={solution.sensors.heading}
-          items={solution.sensors.items}
-          surface="white"
-        />
-      )}
-
-      <section className="border-t border-border bg-surface py-12 lg:py-14">
-        <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
-            {solution.specs.map((spec) => (
-              <div
-                key={spec.label}
-                className="border-l border-border-strong pl-4"
-              >
-                <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
-                  {spec.label}
-                </dt>
-                <dd className="mt-1 text-sm font-bold text-foreground">
-                  {spec.value}
-                </dd>
+            <div className="flex flex-col gap-6">
+              <div className="space-y-4">
+                <h3 className="text-[17px] font-bold leading-snug tracking-[-0.01em] text-foreground">
+                  {solution.howItWorks.heading}
+                </h3>
+                <ul className="space-y-2">
+                  {solution.howItWorks.steps.map((step) => (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-3 text-[15px] leading-relaxed text-muted"
+                    >
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                      {step.title}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+
+              {solution.howItWorks.description && (
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {solution.howItWorks.description}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {solution.specs && solution.specs.length > 0 && (
+        <section className="border-t border-border bg-surface py-12 lg:py-14">
+          <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+              {solution.specs.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="border-l border-border-strong pl-4"
+                >
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
+                    {spec.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-foreground">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       <GetInTouchBanner />
     </>

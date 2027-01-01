@@ -29,6 +29,7 @@ export interface SolutionItem {
     eyebrow: string;
     heading: string;
     steps: SolutionStep[];
+    description?: string;
   };
   features?: {
     eyebrow: string;
@@ -57,7 +58,7 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
     description:
       "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success.",
     longDescription:
-      "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success. The GPS tracking device with Telemko’s Fleet Management Software creates a solution that is suitable for all fleet types and sizes.",
+      "Real-time information on vehicle, driver and cargo enables transport owners to make better decisions that contribute to business growth and success.The GPS tracking device with the Telemko's Fleet Management Software creates a solution that is suitable for all fleet types and sizes.",
     ctaLabel: "Read more",
     image: "/images/record.jpg",
     imageAlt: "Fleet specialist monitoring real-time vehicle tracking data on a tablet",
@@ -73,32 +74,27 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
         {
           title: "Fast and effective fleet management",
           description:
-            "Monitor live vehicle locations, routes, and trip status from one dashboard for quicker dispatch decisions.",
+          "Fleet monitoring gives greater control over the fleet resulting in reduced vehicle operating costs and saved employee time. It also enables timely decisions to be made based on accurate data, and improves the overall efficiency of the business process."
         },
         {
           title: "Secure cargo and passengers",
           description:
-            "Keep cargo, vehicles, and passengers under constant watch with instant geofence and movement alerts.",
+          "Real-time data and alerts enable transport managers to react instantly to critical or unplanned situations and avoid possible financials losses or damage to vehicle, cargo or driver."
         },
         {
           title: "Safe and effective vehicle use",
           description:
-            "Track mileage, engine usage, and driving patterns to reduce waste and prevent unauthorized vehicle operation.",
+          "Real-time information improves the work efficiency of transport managers and drivers, and contributes to overall vehicle safety. The solution allows vehicle ignitions to be blocked, and, in the case of theft, vital information can be provided for vehicle recovery."
         },
       ],
     },
-    specs: [
-      { label: "Tracking", value: "Real-time GPS & GLONASS" },
-      { label: "Platform", value: "TelemkoTrack" },
-      { label: "Uptime", value: "99.9% server uptime" },
-      { label: "Support", value: "24/7 lifetime support" },
-    ],
+    specs: [],
   },
   {
     slug: "fuel-control",
     eyebrow: "Telemko Solution · Fuel",
     title: "Fuel Monitoring and Control",
-    description: "Monitor your fuel tank and prevent fuel theft.",
+    description: "Fuel costs can account for one-third of all fleet operation costs.",
     longDescription:
     "Fuel costs can account for one-third of all fleet operation costs. For fleet to be effective and achieve maximum profitability a continuous fuel monitoring and control solution is a must. Telemko's fuel monitoring and control solution provides companies with detailed fuel information and enables them to control and optimise their fuel costs.",
     ctaLabel: "Read more",
@@ -110,82 +106,59 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Compare drivers",
       "Reports and analytics",
       "Instant notifications",
-      
     ],
-    specs: [
-      { label: "Data Source", value: "CANbus or Fuel Sensor" },
-      { label: "Sensor Accuracy", value: "Up to 99.5% (Capacitive)" },
-      { label: "Theft Detection", value: "Instant drain alerts" },
-      { label: "Platform", value: "TelemkoTrack Live & Reports" },
-    ],
+    specs: [],
     howItWorks: {
-      eyebrow: "How It Works",
-      heading: "Three core components behind accurate fuel control.",
+      eyebrow: "How does it work?",
+      heading: "Fuel monitoring and control solution parts:",
       steps: [
         {
           number: "01",
           title: "GPS tracking device",
-          description:
-            "A GPS tracking device collects live fuel level, consumption, and location data from the vehicle’s on-board computer (CANbus) or connected fuel level sensors, then transmits it securely over cellular connectivity.",
+          description: "",
         },
         {
           number: "02",
           title: "TrustTrack platform",
-          description:
-            "Received fuel and location metrics appear in real time inside the TrustTrack platform as visual fuel graphs, refueling audits, consumption comparisons, and instant alerts for irregular drops or drains.",
+          description: "",
         },
         {
           number: "03",
-          title: "Fuel Level Sensors",
-          description:
-            "High-precision capacitive (up to 99.5% accuracy) or non-invasive ultrasonic sensors mounted on the tank measure exact fuel volumes, verify refills, and detect unauthorized siphoning.",
+          title: "Fuel level sensor",
+          description: "",
         },
       ],
+      description:
+        "GPS tracking device collects fuel level and consumption information from vehicle on-board computer (CANbus) or from a fuel level sensor, which is installed into the fuel tank. Collected data is transmitted to TrustTrack platform, where the fleet manager can view it and use it to make the right decisions.",
     },
     features: {
       eyebrow: "Fuel Control Features",
       heading: "Stop fuel loss and audit every liter.",
       items: [
         {
-          title: "Fuel Theft Protection",
+          title: "Fuel tank control",
           description:
-            "Detect exactly where, when, and how much fuel is drained from any vehicle with immediate notifications on sudden drops.",
+            "Monitor where, when and how much fuel was filled into the tank. Make sure, that all purchased fuel was inputted into the tank.",
         },
         {
-          title: "Visual Fuel Graphs",
+          title: "Fuel theft protection",
           description:
-            "Suspicious or sudden fuel drops are clearly highlighted in red on live and historical fuel graphs for rapid verification.",
+            "Know where, when and how much fuel was drained from the vehicle and get immediate notifications. Fuel graphic will help you to identify fuel theft events – sudden fuel level drops are marked red and inform about fuel theft.",
         },
         {
-          title: "Refueling Audits",
+          title: "Compare drivers",
           description:
-            "Track exact location, time, and volume added during every refill so every purchased liter goes into the vehicle tank.",
+            "Rate drivers or vehicles according to their fuel consumption and traveled distance. Set real fuel consumption rates for vehicles.",
         },
         {
-          title: "Driver & Vehicle Comparison",
+          title: "Reports and analytics",
           description:
-            "Benchmark vehicles and drivers by consumption per distance to uncover idling waste, harsh driving, and cost anomalies.",
-        },
-      ],
-    },
-    sensors: {
-      eyebrow: "Supported Sensors",
-      heading: "Precision hardware options for every tank.",
-      items: [
-        {
-          title: "Capacitive Fuel Sensor",
-          description:
-            "Monitors fuel levels accurately across commercial tanks and reservoirs with up to 99.5% precision and long service life.",
+            "Analyse fuel level and consumption history to improve fleet management. Save time and create automatic reports for fuel level and consumption and subscribe them via email.",
         },
         {
-          title: "Ultrasonic Fuel Sensor",
+          title: "Instant notifications",
           description:
-            "Records refueling and consumption digitally without drilling into the fuel tank—fast to install, reliable, and stable.",
-        },
-        {
-          title: "Direct CANbus (FMS) Reading",
-          description:
-            "Pulls native fuel level and consumption parameters directly from compatible heavy-vehicle on-board computers.",
+            "Get instant notification on fuel draining and re-fueling events via SMS, email or App.",
         },
       ],
     },
@@ -202,17 +175,11 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
     image: "/images/toyota-owner-benefit-masthead-m2.webp",
     imageAlt: "Technician inspecting a fleet vehicle maintained with Eco Drive insights",
     highlights: [
-      "Identifies harsh braking, rapid acceleration, idling, and speeding",
-      "Ranks drivers by safety and fuel efficiency for coaching or incentives",
-      "Lowers fuel consumption and extends overall vehicle lifespan",
-      "Improves safety for vehicles, cargo, drivers, and passengers",
+      "Fuel savings and control",
+      "Driver behaviour and motivation",
+      "Secure cargo and passengers",
     ],
-    specs: [
-      { label: "Scoring", value: "Safety & efficiency ranking" },
-      { label: "Data Source", value: "Processed trip telemetry" },
-      { label: "Benefits", value: "Fuel savings & lower wear" },
-      { label: "Platform", value: "TelemkoTrack integrated" },
-    ],
+    specs: [],
     features: {
       eyebrow: "Key Benefits",
       heading: "Smarter driving habits across your entire fleet.",
@@ -248,17 +215,11 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "/images/auto-mechanic-working-car-engine-technical-car-inspection-service_181624-57041.avif",
     imageAlt: "Technician inspecting vehicle engine and security sensor connections",
     highlights: [
-      "Additional door sensors and trailer-opening notifications",
-      "Remote ignition blocking and emergency alert buttons",
-      "Driver identification to track who is responsible at any time",
-      "Temperature monitoring from refrigeration units or dedicated sensors",
+      "Cargo security",
+      "Vehicle safety",
+      "Perishable cargo protection",
     ],
-    specs: [
-      { label: "Cargo Alerts", value: "Door & trailer sensors" },
-      { label: "Anti-Theft", value: "Remote ignition blocking" },
-      { label: "Identification", value: "Driver ID tracking" },
-      { label: "Cold Chain", value: "Temperature sensors" },
-    ],
+    specs: [],
     features: {
       eyebrow: "Security Features",
       heading: "Complete protection for vehicles, drivers, and cargo.",

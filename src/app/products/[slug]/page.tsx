@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -6,9 +8,11 @@ import { GetInTouchBanner } from "@/components/GetInTouchBanner";
 import { HardwareShowcase } from "@/components/HardwareShowcase";
 import { AccessoriesShowcase } from "@/components/AccessoriesShowcase";
 import { KeyFeaturesTabs } from "@/components/KeyFeaturesTabs";
+import { TelemkoAppSection } from "@/components/TelemkoAppSection";
 import { Footer } from "@/components/Footer";
 import { PRODUCTS_DATA, getProductBySlug } from "@/content/products";
 import { PRODUCT_DETAIL_PAGE_CONTENT } from "@/content/productDetailPage";
+import { SOFTWARE_APP_CONTENT } from "@/content/softwareApp";
 
 export function generateStaticParams() {
   return PRODUCTS_DATA.map((product) => ({
@@ -57,30 +61,64 @@ async function ProductDetailContent({
 
   return (
     <>
-      {/* Centered compact header with title and short description */}
-      <section className="border-b border-border bg-surface py-12 lg:py-16">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <h1 className="text-4xl font-bold leading-tight tracking-[-0.025em] text-foreground sm:text-5xl">
-            {product.headline ?? product.name}
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-            {product.tagline}
-          </p>
-        </div>
-      </section>
-
-      {/* Product accessories showcase (name + photo + animated hover thought balloon) */}
-      {product.slug === "accessories" && <AccessoriesShowcase />}
-
+      {/* Centered product hero — clean white header + CTA + preview frame for Software */}
       {product.slug === "software" && (
-        <KeyFeaturesTabs
-          heading={PRODUCT_DETAIL_PAGE_CONTENT.keyFeaturesHeading}
-          subtitle={PRODUCT_DETAIL_PAGE_CONTENT.softwareFeaturesSubtitle}
-          capabilities={product.capabilities}
-        />
+        <section className="bg-background pt-14 pb-10 lg:pt-18 lg:pb-12">
+          <div className="mx-auto max-w-[1040px] px-6 text-center lg:px-10">
+            <p className="text-sm font-semibold tracking-[-0.01em] text-brand sm:text-[15px]">
+              {product.tagline}
+            </p>
+            <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[56px]">
+              {product.headline ?? product.name}
+            </h1>
+            <div className="mx-auto mt-5 max-w-2xl space-y-3 text-base leading-[1.68] text-muted sm:text-[17px]">
+              {SOFTWARE_APP_CONTENT.overviewParagraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href={SOFTWARE_APP_CONTENT.ctaHref}
+                className="inline-flex h-12 items-center justify-center rounded-[5px] bg-brand px-8 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover"
+              >
+                {SOFTWARE_APP_CONTENT.ctaLabel}
+              </Link>
+            </div>
+
+            <div className="mx-auto mt-12 max-w-[920px] overflow-hidden rounded-[18px] border-[10px] border-[#1a1f26] bg-[#1a1f26] shadow-[0_32px_70px_-28px_rgba(26,31,38,0.45)] sm:mt-14">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px] bg-surface">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 900px"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
       )}
 
-      {product.slug === "hardware" && <HardwareShowcase />}
+      {(product.slug === "hardware" || product.slug === "accessories") && (
+        <>
+          <HardwareShowcase />
+          <AccessoriesShowcase />
+        </>
+      )}
+
+      {product.slug === "software" && (
+        <>
+          <KeyFeaturesTabs
+            heading={PRODUCT_DETAIL_PAGE_CONTENT.keyFeaturesHeading}
+            subtitle={PRODUCT_DETAIL_PAGE_CONTENT.softwareFeaturesSubtitle}
+            capabilities={product.capabilities}
+          />
+          <TelemkoAppSection />
+        </>
+      )}
 
       <GetInTouchBanner />
     </>

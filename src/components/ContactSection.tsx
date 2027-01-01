@@ -52,10 +52,44 @@ export function ContactSection() {
 
           <dl className="mt-8 space-y-4 border-t border-white/12 pt-6 text-sm">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
-                {CONTACT_CONTENT.salesLabel}
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff7a7f]">
+                {CONTACT_CONTENT.addressLabel}
               </dt>
-              <dd className="mt-0.5 font-medium text-white">{CONTACT_CONTENT.email}</dd>
+              <dd className="mt-2 space-y-1.5 text-white/90">
+                <p>
+                  <span className="font-semibold text-white">
+                    {CONTACT_CONTENT.phoneLabel}:{" "}
+                  </span>
+                  {CONTACT_CONTENT.phones.map((item, idx) => (
+                    <span key={item.href}>
+                      {idx > 0 && ", "}
+                      <a
+                        href={item.href}
+                        className="transition-colors hover:text-[#ff7a7f]"
+                      >
+                        {item.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+                <p>
+                  <span className="font-semibold text-white">
+                    {CONTACT_CONTENT.emailLabel}:{" "}
+                  </span>
+                  <a
+                    href={`mailto:${CONTACT_CONTENT.email}`}
+                    className="transition-colors hover:text-[#ff7a7f]"
+                  >
+                    {CONTACT_CONTENT.email}
+                  </a>
+                </p>
+                <p>
+                  <span className="font-semibold text-white">
+                    {CONTACT_CONTENT.officeLabel}:{" "}
+                  </span>
+                  <span>{CONTACT_CONTENT.officeAddress}</span>
+                </p>
+              </dd>
             </div>
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">

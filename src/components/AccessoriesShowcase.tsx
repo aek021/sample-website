@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ACCESSORIES_DATA } from "@/content/accessories";
+import { ACCESSORIES_SHOWCASE_CONTENT } from "@/content/accessoriesShowcase";
+import Link from "next/link";
 
 export function AccessoriesShowcase() {
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
@@ -15,9 +17,22 @@ export function AccessoriesShowcase() {
   };
 
   return (
-    <section className="bg-background py-14 lg:py-20">
+    <section id="accessories" className="scroll-mt-[88px] border-t border-border bg-background py-14 lg:py-20">
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Header */}
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+            {ACCESSORIES_SHOWCASE_CONTENT.eyebrow}
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
+            {ACCESSORIES_SHOWCASE_CONTENT.heading}
+          </h2>
+          <p className="mt-2 text-[15px] text-muted">
+            {ACCESSORIES_SHOWCASE_CONTENT.description}
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {ACCESSORIES_DATA.map((item) => {
             const isFlipped = Boolean(flippedIds[item.id]);
 
@@ -99,31 +114,56 @@ export function AccessoriesShowcase() {
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        toggleFlip(item.id);
-                      }}
-                      className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-[5px] border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-hover hover:bg-brand-hover"
-                    >
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        aria-hidden="true"
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          toggleFlip(item.id);
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-[5px] border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/20"
                       >
-                        <path
-                          d="M12.5 8h-9M7 4.5L3.5 8 7 11.5"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Back</span>
-                    </button>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12.5 8h-9M7 4.5L3.5 8 7 11.5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>Back</span>
+                      </button>
+
+                      <Link
+                        href={`/products/accessories/${item.id}`}
+                        onClick={(event) => event.stopPropagation()}
+                        className="inline-flex items-center gap-2 rounded-[5px] bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                      >
+                        <span>Know More</span>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </div>

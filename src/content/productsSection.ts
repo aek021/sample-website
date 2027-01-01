@@ -3,6 +3,7 @@
 export const PRODUCTS_SECTION_CONTENT = {
   eyebrow: "Products",
   heading: "Hardware, Software & Accessories built to work together.",
+  ourProductsTitle: "Our Products",
   viewAllHref: "/products",
   viewAllLabel: "Explore all products →",
 } as const;

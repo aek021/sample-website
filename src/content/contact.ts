@@ -12,13 +12,23 @@ export interface ContactFormContent {
   submitLabel: string;
 }
 
+export interface ContactPhone {
+  label: string;
+  href: string;
+}
+
 export interface ContactContent {
   id: string;
   eyebrow: string;
   heading: string;
   description: string;
-  salesLabel: string;
+  addressLabel: string;
+  phoneLabel: string;
+  phones: ContactPhone[];
+  emailLabel: string;
   email: string;
+  officeLabel: string;
+  officeAddress: string;
   standardLabel: string;
   standardValue: string;
   thankYou: string;
@@ -35,8 +45,16 @@ export const CONTACT_CONTENT: ContactContent = {
   heading: "Get full specifications & pricing for your fleet.",
   description:
     "Speak directly with a Telemko specialist about European GPS trackers, installation wiring kits, and real-time asset monitoring deployments.",
-  salesLabel: "Sales & Support",
+  addressLabel: "Address",
+  phoneLabel: "Phone",
+  phones: [
+    { label: "+977-9800955072", href: "tel:+9779800955072" },
+    { label: "+977-9845027181", href: "tel:+9779845027181" },
+  ],
+  emailLabel: "Email",
   email: "info@telemko.com",
+  officeLabel: "Office",
+  officeAddress: "Hetauda - 10, Ram Mandir Road, Nepal 44107.",
   standardLabel: "Hardware Standard",
   standardValue: "Made in Europe · GPS / GLONASS / GSM",
   thankYou: "Thank you",

@@ -118,6 +118,14 @@ export function Footer() {
                     {FOOTER_CONTENT.contactLabel}
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/career"
+                    className="transition-colors hover:text-[#ff7a7f]"
+                  >
+                    Career
+                  </Link>
+                </li>
               </ul>
             </div>
             

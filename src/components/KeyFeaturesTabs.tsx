@@ -22,10 +22,6 @@ export function KeyFeaturesTabs({
   if (capabilities.length === 0) return null;
 
   const active = capabilities[activeIndex] ?? capabilities[0];
-  const points =
-    active.points && active.points.length > 0
-      ? active.points
-      : [active.description];
 
   return (
     <section
@@ -72,7 +68,7 @@ export function KeyFeaturesTabs({
           </div>
         </div>
 
-        {/* Two-column feature preview */}
+        {/* Two-column feature preview showing the exact topic title and description */}
         <div
           role="tabpanel"
           className="mt-12 grid grid-cols-1 items-center gap-10 lg:mt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14"
@@ -93,39 +89,13 @@ export function KeyFeaturesTabs({
           </div>
 
           <div className="flex flex-col justify-center">
-            <h3 className="text-2xl font-bold leading-snug tracking-[-0.02em] text-foreground sm:text-[30px]">
-              {active.headline ?? active.title}
+            <h3 className="text-2xl font-bold leading-snug tracking-[-0.02em] text-foreground sm:text-[32px]">
+              {active.title}
             </h3>
 
-            <ul className="mt-6 space-y-4">
-              {points.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3.5 text-[15.5px] leading-relaxed text-muted sm:text-base"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"
-                  >
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                    >
-                      <path
-                        d="M3.5 8.5l3 3 6-6.5"
-                        stroke="currentColor"
-                        strokeWidth="2.1"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 max-w-xl text-base leading-[1.75] text-muted sm:text-[17.5px]">
+              {active.description}
+            </p>
           </div>
         </div>
       </div>

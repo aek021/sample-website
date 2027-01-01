@@ -38,7 +38,21 @@ body {
   color: var(--foreground);
 }
 
-/* Brings crisp depth to the cropped hardware photo originally washed under a translucent overlay */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s ease-out forwards;
+}
+
 .hardware-photo {
   filter: contrast(1.65) brightness(0.62) saturate(1.15);
 }

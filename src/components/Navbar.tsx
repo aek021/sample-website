@@ -10,7 +10,6 @@ import {
   NAV_CONTENT,
   NAV_LABELS,
   PRODUCTS_MENU,
-  SERVICES_MENU,
 } from "@/content/navbar";
 
 function DropdownArrow() {
@@ -35,7 +34,6 @@ function DropdownArrow() {
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
@@ -44,7 +42,6 @@ export function Navbar() {
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     setMobileOpen(false);
-    setServicesOpen(false);
     setProductsOpen(false);
     setLoginOpen(false);
     if (pathname === "/") {
@@ -84,97 +81,20 @@ export function Navbar() {
               {NAV_CONTENT.home}
             </Link>
 
-            {/* Services dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => {
-                setServicesOpen(true);
-                setProductsOpen(false);
-              }}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={servicesOpen}
-                onClick={() => {
-                  setServicesOpen((prev) => !prev);
-                  setProductsOpen(false);
-                }}
-                className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
-                  isActive("/services")
-                    ? `text-brand ${activeUnderline}`
-                    : "text-foreground"
-                }`}
-              >
-                <span>{NAV_CONTENT.services}</span>
-                <svg
-                  className={`h-3.5 w-3.5 text-brand transition-transform ${
-                    servicesOpen ? "rotate-180" : ""
-                  }`}
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3.5 5.75L8 10.25l4.5-4.5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-
-              {servicesOpen && (
-                <div className="absolute top-full left-0 w-80 rounded-md border border-border bg-background p-2 shadow-xl">
-                  <div className="mb-1 border-b border-border pb-1">
-                    <Link
-                      href="/services"
-                      onClick={() => setServicesOpen(false)}
-                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft hover:text-brand-hover"
-                    >
-                      <span>{NAV_CONTENT.allServices}</span>
-                      <DropdownArrow />
-                    </Link>
-                  </div>
-                  {SERVICES_MENU.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setServicesOpen(false)}
-                      className="group flex items-center justify-between gap-3 rounded px-3 py-2.5 transition-colors hover:bg-surface"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-brand">
-                          {item.label}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-muted">
-                          {item.description}
-                        </span>
-                      </span>
-                      <DropdownArrow />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <Link href="/services" className={linkClass("/services")}>
+              {NAV_CONTENT.services}
+            </Link>
 
             {/* Products dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => {
-                setProductsOpen(true);
-                setServicesOpen(false);
-              }}
+              onMouseEnter={() => setProductsOpen(true)}
               onMouseLeave={() => setProductsOpen(false)}
             >
               <button
                 type="button"
                 aria-expanded={productsOpen}
-                onClick={() => {
-                  setProductsOpen((prev) => !prev);
-                  setServicesOpen(false);
-                }}
+                onClick={() => setProductsOpen((prev) => !prev)}
                 className={`relative inline-flex items-center gap-2.5 whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] transition-colors hover:text-brand ${
                   isActive("/products")
                     ? `text-brand ${activeUnderline}`
@@ -243,8 +163,8 @@ export function Navbar() {
               onClick={() => setLoginOpen(true)}
               className="cursor-pointer whitespace-nowrap py-2 text-[17.5px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-brand"
             >
-                {NAV_CONTENT.login}
-              </button>
+              {NAV_CONTENT.login}
+            </button>
           </nav>
 
           {/* Right primary CTA matching deskgoo.com proportions */}
@@ -264,123 +184,118 @@ export function Navbar() {
           {/* Mobile menu toggle */}
           <button
             type="button"
-            className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded border border-border text-foreground lg:hidden"
+            className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded border border-border text-foreground cursor-pointer lg:hidden touch-manipulation select-none"
             aria-label={mobileOpen ? NAV_LABELS.closeMenuAriaLabel : NAV_LABELS.openMenuAriaLabel}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
+            style={{ touchAction: "manipulation" }}
           >
-            {mobileOpen ? (
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              aria-hidden="true"
+              className={`transition-transform duration-300 ease-out ${
+                mobileOpen ? "rotate-90" : ""
+              }`}
+            >
+              {mobileOpen ? (
                 <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              ) : (
                 <path d="M3 5.5h12M3 9h12M3 12.5h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            )}
+              )}
+            </svg>
           </button>
         </div>
 
         {/* Mobile drawer */}
-        {mobileOpen && (
-          <div className="border-t border-border bg-background px-6 py-5 lg:hidden">
-            <nav className="flex flex-col gap-2" aria-label={NAV_LABELS.mobileNavAriaLabel}>
-              <Link
-                href="/"
-                onClick={handleHomeClick}
-                className={`w-fit py-1.5 text-[15px] font-semibold ${
-                  isActive("/")
-                    ? "border-b-2 border-brand text-brand"
-                    : "text-foreground"
-                }`}
-              >
+        <div
+          className={`border-t border-border bg-background px-6 py-5 lg:hidden overflow-y-auto max-h-[calc(100vh-88px)] ${
+            mobileOpen ? "animate-slide-down" : "hidden"
+          }`}
+          aria-hidden={!mobileOpen}
+        >
+          <nav className="flex flex-col gap-2" aria-label={NAV_LABELS.mobileNavAriaLabel}>
+            <Link
+              href="/"
+              onClick={handleHomeClick}
+              className={`w-fit py-1.5 text-[15px] font-semibold ${
+                isActive("/")
+                  ? "border-b-2 border-brand text-brand"
+                  : "text-foreground"
+              }`}
+            >
               {NAV_CONTENT.home}
             </Link>
-              <Link
-                href="/services"
-                onClick={() => setMobileOpen(false)}
-                className={`w-fit py-1.5 text-[15px] font-semibold ${
-                  isActive("/services")
-                    ? "border-b-2 border-brand text-brand"
-                    : "text-foreground"
-                }`}
-              >
-                {NAV_CONTENT.services}
-              </Link>
-              <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
-                {SERVICES_MENU.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-1 text-sm ${
-                      pathname === item.href
-                        ? "font-semibold text-brand"
-                        : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/products"
-                onClick={() => setMobileOpen(false)}
-                className={`w-fit py-1.5 text-[15px] font-semibold ${
-                  isActive("/products")
-                    ? "border-b-2 border-brand text-brand"
-                    : "text-foreground"
-                }`}
-              >
-                {NAV_CONTENT.products}
-              </Link>
-              <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
-                {PRODUCTS_MENU.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-1 text-sm ${
-                      pathname === item.href
-                        ? "font-semibold text-brand"
-                        : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/about"
-                onClick={() => setMobileOpen(false)}
-                className={`w-fit py-1.5 text-[15px] font-semibold ${
-                  isActive("/about")
-                    ? "border-b-2 border-brand text-brand"
-                    : "text-foreground"
-                }`}
-              >
+            <Link
+              href="/services"
+              onClick={() => setMobileOpen(false)}
+              className={`w-fit py-1.5 text-[15px] font-semibold ${
+                isActive("/services")
+                  ? "border-b-2 border-brand text-brand"
+                  : "text-foreground"
+              }`}
+            >
+              {NAV_CONTENT.services}
+            </Link>
+            <Link
+              href="/products"
+              onClick={() => setMobileOpen(false)}
+              className={`w-fit py-1.5 text-[15px] font-semibold ${
+                isActive("/products")
+                  ? "border-b-2 border-brand text-brand"
+                  : "text-foreground"
+              }`}
+            >
+              {NAV_CONTENT.products}
+            </Link>
+            <div className="ml-3 flex flex-col gap-1.5 border-l border-border pl-3">
+              {PRODUCTS_MENU.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-1 text-sm ${
+                    pathname === item.href
+                      ? "font-semibold text-brand"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className={`w-fit py-1.5 text-[15px] font-semibold ${
+                isActive("/about")
+                  ? "border-b-2 border-brand text-brand"
+                  : "text-foreground"
+              }`}
+            >
               {NAV_CONTENT.aboutUs}
             </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  setLoginOpen(true);
-                }}
-                className="py-1.5 text-left text-[15px] font-semibold text-foreground"
-              >
-                {NAV_CONTENT.login}
-              </button>
-              <Link
-                href="/contact#contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-[5px] bg-brand text-sm font-semibold text-white"
-              >
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                setLoginOpen(true);
+              }}
+              className="py-1.5 text-left text-[15px] font-semibold text-foreground"
+            >
+              {NAV_CONTENT.login}
+            </button>
+            <Link
+              href="/contact#contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-[5px] bg-brand text-sm font-semibold text-white"
+            >
               {NAV_CONTENT.contact}
             </Link>
-            </nav>
-          </div>
-        )}
+          </nav>
+        </div>
       </header>
 
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />

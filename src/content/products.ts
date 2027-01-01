@@ -171,7 +171,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "Reporting and KPIs",
         headline: "Automated summaries ready for decisions",
         description:
-          "Telemko's GPS Tracking platform also generates automated reports and KPIs based on your requirements. You can view all your trips, trip expense, fuel reports, etc. in a summarized way.",
+          "Telemko's GPS Tracking platform also generates automated reports and KPI based on your requirements. You can view all your trips, trip expense, fuel reports, etc. in a summarized way.",
         points: [
           "Automated KPI reports tailored to your requirements",
           "Summarized views for trips, expenses, and fuel usage",
@@ -194,10 +194,10 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         imageAlt: "Step-by-step guided diagnostic and fleet platform interface",
       },
       {
-        title: "CANbus Reading",
+        title: "CANbus reading",
         headline: "Direct insight from the on-board computer",
         description:
-          "Detailed data directly from a vehicle’s on-board computer (CANbus) can be viewed and decisions can be taken accordingly.",
+          "Detailed data directly from a vehicle’s on-board computer (CANbus) can be viewed and decision can be taken accordingly.",
         points: [
           "Reads native diagnostic data straight from vehicle CANbus",
           "Gives managers accurate operational parameters in real time",
@@ -210,7 +210,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         title: "Tachograph & Time Analysis",
         headline: "Remote downloads and driver time compliance",
         description:
-          "Remotely download tachograph unit and driver card data. Manage drivers' work and rest time periods.",
+          "Remotely download tachograph unit and driver card data. Manage drivers work and rest time periods.",
         points: [
           "Remote download of tachograph unit and driver card data",
           "Track and manage driver work and rest time periods",
@@ -220,10 +220,10 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         imageAlt: "Technician servicing connected vehicle systems",
       },
       {
-        title: "Connect Your Data",
+        title: "Connect your data",
         headline: "One connected platform with open API",
         description:
-          "Our platform will connect your drivers, vehicles, tasks, routes, KPIs and all other data in a single platform. TelemkoTrack also has an API which allows integration with other systems, webservices and platforms.",
+          "Our platform will connect your drivers, vehicles, tasks, routes, KPIs and all other data in a single platform. TrustTrack also has an API which allows integration with other systems, webservices and platforms.",
         points: [
           "Unifies drivers, vehicles, tasks, routes, and KPIs",
           "API integration with external systems and webservices",

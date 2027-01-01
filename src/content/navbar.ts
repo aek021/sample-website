@@ -61,7 +61,7 @@ export const PRODUCTS_MENU: DropdownItem[] = [
   {
     label: "Accessories",
     description: "Analytics and compression from basic to advance",
-    href: "/products/accessories",
+    href: "/products/accessories#accessories",
   },
 ];
 

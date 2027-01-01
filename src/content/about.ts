@@ -51,8 +51,8 @@ export const ABOUT_CONTENT: AboutContent = {
   eyebrow: "About Us",
   heading: "About Us",
   paragraphs: [
-    "We are a telematics-based company delivering GPS tracking and real-time vehicle monitoring\u2014helping businesses lower vehicle expenses, reduce risk, and increase revenue.",
-    "Our complete transport management solution works as one integrated system: European GPS hardware and accessories, real-time monitoring software, connectivity, and dedicated support.",
+    "We are telematics-based company. We provide transport management system based on GPS tracking and real-time vehicle monitoring and control. We provide world class hardware and software technology with exceptional customer service. We help our customers to reduce vehicle's expense and increase revenue with our solutions.",
+    "Our transport management solutions supports customers which rely on transportation in business to remove or minimize the risks associated with vehicle investment, improving efficiency, productivity and reducing their overall transportation and staff costs. Full transport management solution consists of the following parts that work together as a one system – hardware part (GPS tracking device and accessories), software part (real-time vehicle monitoring and control system), connectivity and support.",
   ],
   diagramImage: "/images/image.png",
   diagramAlt:

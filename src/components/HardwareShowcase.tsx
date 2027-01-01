@@ -3,17 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import {
-  HARDWARE_BRANDS,
-  HARDWARE_DEVICES,
-  type HardwareBrand,
-} from "@/content/hardware";
+import { HARDWARE_DEVICES } from "@/content/hardware";
 import { HARDWARE_SHOWCASE_CONTENT } from "@/content/hardwareShowcase";
 
-type BrandFilter = "All" | HardwareBrand;
-
 export function HardwareShowcase() {
-  const [brand, setBrand] = useState<BrandFilter>("All");
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
 
   const toggleFlip = (id: string) => {
@@ -23,70 +16,25 @@ export function HardwareShowcase() {
     }));
   };
 
-  const filteredDevices =
-    brand === "All"
-      ? HARDWARE_DEVICES
-      : HARDWARE_DEVICES.filter((device) => device.brand === brand);
-
   return (
-    <section className="bg-surface py-14 lg:py-20">
+    <section id="hardware" className="scroll-mt-[88px] bg-surface py-14 lg:py-20">
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-        {/* Header + brand filter */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              {HARDWARE_SHOWCASE_CONTENT.eyebrow}
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
-              {HARDWARE_SHOWCASE_CONTENT.heading}
-            </h2>
-            <p className="mt-2 text-[15px] text-muted">
-              {HARDWARE_SHOWCASE_CONTENT.description}
-            </p>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2.5"
-            role="tablist"
-            aria-label={HARDWARE_SHOWCASE_CONTENT.filterAriaLabel}
-          >
-            {HARDWARE_BRANDS.map((item) => {
-              const isActive = brand === item;
-              const count =
-                item === "All"
-                  ? HARDWARE_DEVICES.length
-                  : HARDWARE_DEVICES.filter((d) => d.brand === item).length;
-
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setBrand(item)}
-                  className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-[5px] border px-4 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "border-brand bg-brand text-white hover:border-brand-hover hover:bg-brand-hover"
-                      : "border-border-strong bg-white text-foreground hover:border-brand-hover hover:text-brand"
-                  }`}
-                >
-                  <span>{item}</span>
-                  <span
-                    className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-                      isActive ? "bg-white/20 text-white" : "bg-surface text-muted"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Header */}
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+            {HARDWARE_SHOWCASE_CONTENT.eyebrow}
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">
+            {HARDWARE_SHOWCASE_CONTENT.heading}
+          </h2>
+          <p className="mt-2 text-[15px] text-muted">
+            {HARDWARE_SHOWCASE_CONTENT.description}
+          </p>
         </div>
 
-        {/* 3D flip cards matching AccessoriesShowcase */}
+        {/* 3D flip cards */}
         <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredDevices.map((device) => {
+          {HARDWARE_DEVICES.map((device) => {
             const isLight = device.imageMode === "contain-light";
             const isFlipped = Boolean(flippedIds[device.id]);
 

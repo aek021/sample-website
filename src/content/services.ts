@@ -45,12 +45,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           "Automotive-grade certification tested for vibration, voltage stability, and harsh duty.",
       },
     ],
-    specs: [
-      { label: "Origin", value: "Made in Europe (EU)" },
-      { label: "Build Quality", value: "99.8% verified" },
-      { label: "Certifications", value: "CE · E26" },
-      { label: "Server Uptime", value: "99.9%" },
-    ],
+    specs: [],
     noteLabel: "Standard",
     noteText:
       "Every terminal and platform release is tested for uninterrupted field performance.",
@@ -62,7 +57,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     eyebrow: "Telemko Service · Strategy",
     title: "Business Solution",
     description:
-      "Our business professionals will help you to maximize your business profit through our services.",
+      "Our business professionals will help you to maximize business profit through our services.",
     image: "/images/digitalized.jpg",
     imageAlt: "Technician running diagnostic software on a fleet vehicle",
     highlights: [
@@ -94,12 +89,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           "Connect drivers, vehicles, tasks, and API integrations into one transport management view.",
       },
     ],
-    specs: [
-      { label: "Focus", value: "Profit & efficiency" },
-      { label: "Customization", value: "Client-specific workflows" },
-      { label: "Reporting", value: "Automated KPIs & trips" },
-      { label: "Integration", value: "TelemkoTrack API ready" },
-    ],
+    specs: [],
     noteLabel: "Ideal for",
     noteText:
       "Transport companies, logistics operators, and commercial fleet owners seeking measurable ROI.",
@@ -143,12 +133,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           "Responsive service designed to keep your fleet visible with zero operational blind spots.",
       },
     ],
-    specs: [
-      { label: "Availability", value: "24/7 assistance" },
-      { label: "Coverage", value: "Lifetime product support" },
-      { label: "Email", value: "info@telemko.com" },
-      { label: "Phone", value: "+977 9876543210" },
-    ],
+    specs: [],
     noteLabel: "Promise",
     noteText:
       "Hassle-free customer service focused on reliability and fast issue resolution.",
@@ -160,7 +145,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     eyebrow: "Telemko Service · Fitment",
     title: "Professional Installation",
     description:
-      "Trained professionals will install the required hardware in your vehicle.",
+      "Trained professionals will install the required hardware in you vehicle.",
     image: "/images/1_JktzC9GrA_l4yz0cCy8a5Q.jpg",
     imageAlt: "Trained professional installing hardware inside a vehicle engine bay",
     highlights: [
@@ -192,12 +177,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           "Complete GPS signal and platform data verification before every vehicle handoff.",
       },
     ],
-    specs: [
-      { label: "Technicians", value: "Trained professionals" },
-      { label: "Voltage Support", value: "12 / 24V DC" },
-      { label: "Accessories", value: "Fuel, door & CANbus ready" },
-      { label: "Verification", value: "Post-install live test" },
-    ],
+    specs: [],
     noteLabel: "Coverage",
     noteText:
       "Available for single vehicles, mixed commercial fleets, and heavy industrial machinery.",

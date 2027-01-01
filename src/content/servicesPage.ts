@@ -8,12 +8,13 @@ export interface StaticPageContent {
   hero: PageHeroProps;
 }
 
-export const SERVICES_PAGE: StaticPageContent = {
+export const SERVICES_PAGE: StaticPageContent & { sectionTitle: string } = {
   metadata: {
     title: "Services — Telemko | Monitoring Assets",
     description:
       "Explore Telemko's European-engineered GPS products, business solutions, professional vehicle installation, and 24/7 fleet support.",
   },
+  sectionTitle: "Our Services",
   hero: {
     eyebrow: "Services",
     title: "Services built to keep your fleet under control.",
