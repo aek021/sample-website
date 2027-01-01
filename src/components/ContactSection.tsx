@@ -12,12 +12,54 @@ export function ContactSection() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) return;
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setError("");
+  const phoneRegex = /^\+?[0-9\s()-]{7,20}$/;
+
+  if (!phoneRegex.test(phone.trim())) {
+    setError("Please enter a valid phone number. Use digits, spaces, +, -, or parentheses only.");
+    return;
+  }
+
+  if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
+    return;
+  }
+
+  setError("");
+
+  try {
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        message,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to submit inquiry");
+    }
+
     setSubmitted(true);
-  };
+
+  } catch (error) {
+    setError(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong. Please try again."
+    );
+  }
+};
 
   return (
     <section
@@ -149,13 +191,28 @@ export function ContactSection() {
                   <input
                     id="contact-phone"
                     type="tel"
+                    name="phone"
                     autoComplete="tel"
+                    inputMode="tel"
                     required
+                    pattern="[0-9+\-\s()]{7,20}"
+                    title="Please enter a valid phone number (digits, spaces, +, -, parentheses only)."
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
+                    onBlur={() => {
+                      const phoneRegex = /^\+?[0-9\s()-]{7,20}$/;
+                      if (!phoneRegex.test(phone.trim()) && phone.trim() !== "") {
+                        setError("Please enter a valid phone number.");
+                      } else if (error) {
+                        setError("");
+                      }
+                    }}
                     placeholder={CONTACT_CONTENT.form.phonePlaceholder}
-                    className="h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none"
+                    className={`h-11 w-full rounded-[4px] border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-brand focus:outline-none ${error ? "border-red-500 focus:border-red-500" : ""}`}
                   />
+                  {error && (
+                    <p className="mt-1 text-xs text-red-500 font-medium">{error}</p>
+                  )}
                 </div>
               </div>
 
