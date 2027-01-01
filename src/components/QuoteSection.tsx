@@ -12,9 +12,19 @@ export function QuoteSection() {
   const [quantity, setQuantity] = useState("1");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setError("");
+
+    const phoneRegex = /^\+?[0-9\s()-]{7,20}$/;
+    if (!phoneRegex.test(phone.trim())) {
+      setError("Please enter a valid phone number.");
+      return;
+    }
+
     if (
       !fullName.trim() ||
       !email.trim() ||
@@ -25,11 +35,47 @@ export function QuoteSection() {
     ) {
       return;
     }
-    setSubmitted(true);
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/quotes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          deviceName,
+          quantity,
+          message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to submit quote request");
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setSubmitted(false);
+    setIsSubmitting(false);
+    setError("");
     setFullName("");
     setEmail("");
     setPhone("");
